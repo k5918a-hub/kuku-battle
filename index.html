@@ -2,10 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="パグの ゆうしゃと いっしょに 九九（くく）を おぼえる バトル ゲーム" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23F3E2C0'/%3E%3Cellipse cx='50' cy='62' rx='26' ry='22' fill='%2344332C'/%3E%3Ccircle cx='34' cy='42' r='9' fill='%23221'/%3E%3Ccircle cx='66' cy='42' r='9' fill='%23221'/%3E%3C/svg%3E" />
 <title>パグと九九バトル DX</title>
 <!-- スマホの ホーム画面に おけるように する（アプリの ように ひらける） -->
 <link rel="manifest" href="manifest.json" />
@@ -44,16 +42,20 @@ html[data-theme="dark"]{
   --card:0 6px 18px rgba(0,0,0,.45);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;height:100%}
+/* したに スクロール しても せなかの いろが 白く きれない ように、html にも いろを つける */
+html{margin:0;padding:0;min-height:100%;background-color:var(--bg1)}
 body{
+  margin:0;padding:0;
   font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
   font-weight:700;
   background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 60%,var(--bg1) 100%);
-  background-attachment:fixed;
+  background-color:var(--bg1);
   color:var(--ink);
-  min-height:100%;
+  min-height:100vh;
   overflow-x:hidden;
   -webkit-text-size-adjust:100%;
+  /* ことばの とちゅうで 1文字だけ 次の 行に いかないように、すきまの ところで おりかえす */
+  word-break:keep-all;overflow-wrap:break-word;line-break:strict;
 }
 button{font-family:inherit;font-weight:800;cursor:pointer;border:none;color:inherit;background:none}
 .wrap{max-width:600px;margin:0 auto;padding:10px 12px calc(28px + var(--safe-b))}
@@ -77,7 +79,7 @@ button{font-family:inherit;font-weight:800;cursor:pointer;border:none;color:inhe
 .btn.blue{background:linear-gradient(180deg,#7cc6f5,var(--blue));border-color:var(--blue-d);color:#06263f}
 .btn.red{background:linear-gradient(180deg,#f58a86,var(--red));border-color:var(--red-d);color:#3d0806}
 .btn.ghost{background:transparent;border-style:dashed}
-.btn.sm{min-height:42px;padding:6px 12px;font-size:13px;border-width:2.5px;border-radius:11px}
+.btn.sm{min-height:44px;padding:6px 12px;font-size:13px;border-width:2.5px;border-radius:11px}
 .btn[disabled]{opacity:.45;pointer-events:none}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row.center{justify-content:center}
@@ -94,7 +96,7 @@ button{font-family:inherit;font-weight:800;cursor:pointer;border:none;color:inhe
   letter-spacing:.01em;
 }
 .game-title .dx{color:var(--gold-l);font-size:.74em}
-.subtitle{margin:8px 0 2px;font-size:14px;color:var(--ink2)}
+.subtitle{margin:8px 0 2px;font-size:14px;color:var(--ink2);text-wrap:balance}
 .hero-stage{
   position:relative;margin:2px auto 4px;max-width:360px;
   border-radius:24px;overflow:hidden;
@@ -116,7 +118,7 @@ html[data-theme="dark"] .hero-stage{background:linear-gradient(180deg,#1d3557 0%
 }
 .panel h2{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:7px}
 .panel h2 .tag{font-size:11px;background:var(--panel2);border:2px solid var(--panel-edge);border-radius:8px;padding:2px 7px;color:var(--ink2)}
-.hint{font-size:12.5px;color:var(--ink2);line-height:1.65;margin:6px 0 0}
+.hint{font-size:12.5px;color:var(--ink2);line-height:1.65;margin:6px 0 0;text-wrap:pretty}
 
 /* ===================== ステージ ボタン ===================== */
 .stage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -128,16 +130,17 @@ html[data-theme="dark"] .hero-stage{background:linear-gradient(180deg,#1d3557 0%
 .stage-btn:active{transform:translateY(4px);box-shadow:none}
 .stage-btn .mini{width:52px;height:52px;pointer-events:none}
 .stage-btn .mini svg{width:100%;height:100%;display:block}
-.stage-btn .sname{font-size:13px;line-height:1.1}
-.stage-btn .sinfo{font-size:10.5px;color:var(--ink2)}
-.stage-btn .crown{position:absolute;top:-8px;right:-6px;font-size:17px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.stage-btn .sname{font-size:13px;line-height:1.15;text-wrap:balance}
+.stage-btn .sinfo{font-size:11.5px;line-height:1.2;color:var(--ink2);text-wrap:balance}
+/* 👑 は ボタンの 中（みぎ上の すみ）に おさめる */
+.stage-btn .crown{position:absolute;top:3px;right:4px;font-size:16px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
 .stage-btn.cleared{background:linear-gradient(180deg,#fff6d8,#ffe8a8);border-color:var(--gold-d)}
 html[data-theme="dark"] .stage-btn.cleared{background:linear-gradient(180deg,#4a3f1f,#3a3118)}
 .stage-btn.locked{filter:grayscale(1);opacity:.55}
 .stage-btn.locked::after{content:"🔒";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px}
 .stage-btn.rank{border-width:3px}
 .stage-btn.rank .sname{font-size:12px}
-.stage-btn.rank .sinfo{font-size:9.5px}
+.stage-btn.rank .sinfo{font-size:11px}
 .stage-btn.fairy{background:linear-gradient(135deg,#dff3ff,#f6e6ff);border-color:#9ac8ea}
 .stage-btn.god{background:linear-gradient(135deg,#fff6d0,#ffe3a8);border-color:var(--gold-d)}
 html[data-theme="dark"] .stage-btn.fairy{background:linear-gradient(135deg,#283e58,#3a2f52)}
@@ -167,6 +170,12 @@ html[data-theme="dark"] .stage-btn.god{background:linear-gradient(135deg,#4a3c18
 #enemy-actor{right:0;width:55%;z-index:3}
 #enemy-actor img{object-position:100% 100%}
 #enemy-actor.boss{width:63%;right:0}
+/* 足もとの うすい かげ（モンスターの 絵の 白い ゆかを けしたので、かわりに かげを かく） */
+#enemy-actor::before,#pug-actor::before{content:"";position:absolute;bottom:-1.5%;height:9%;border-radius:50%;z-index:0;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(0,0,0,.30),rgba(0,0,0,0))}
+#enemy-actor::before{left:22%;right:10%}
+#pug-actor::before{left:8%;right:40%}
+#enemy-actor img{position:relative;z-index:1}
 .enemy-tag{
   position:absolute;top:6px;right:8px;z-index:7;min-width:150px;max-width:62%;
   background:var(--win-bg);color:var(--win-ink);border:2.5px solid var(--win-edge);
@@ -225,11 +234,19 @@ html[data-theme="dark"] .stage-btn.god{background:linear-gradient(135deg,#4a3c18
   border:3.5px solid var(--win-edge);border-radius:16px;padding:10px 12px 12px;
   box-shadow:0 5px 16px rgba(0,0,0,.3);text-align:center;position:relative;
 }
-.q-text{font-size:clamp(32px,10vw,46px);line-height:1.1;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;gap:4px}
-.q-text .qm{color:var(--gold-l);animation:blinkq 1.1s steps(1,end) infinite}
+/* 問題の 文と 🔁 ボタンは 1つの 行に ならべる（かさならない）。
+   ひだりに 同じ はばの あきを おいて、しきは まんなかに 見せる */
+.q-top{display:flex;align-items:center;gap:6px}
+.q-side{flex:0 0 44px}
+.q-text{flex:1 1 auto;min-width:0;font-size:clamp(32px,10vw,46px);line-height:1.1;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;gap:4px}
+.q-text .qm{color:var(--gold-l);animation:blinkq 1.1s steps(1,end) infinite;min-width:1.2em;text-align:center}
+/* にゅうりょく中の すうじ・こたえを 出した あとは ちかちか しない */
+.q-text .qm.typing{animation:none;color:#fff;border-bottom:3px solid var(--gold-l)}
+.q-text .qm.ok{animation:none;color:#7cf0a0}
+.q-text .qm.ng{animation:none;color:#ffb0aa}
 @keyframes blinkq{0%,60%{opacity:1}61%,100%{opacity:.35}}
 .q-sub{font-size:12px;opacity:.78;margin-top:1px}
-.q-speak{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.5);font-size:16px;display:flex;align-items:center;justify-content:center}
+.q-speak{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.5);font-size:19px;display:flex;align-items:center;justify-content:center;color:inherit;padding:0}
 .timer{height:14px;border-radius:9px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.4);overflow:hidden;margin-top:9px;position:relative}
 .timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#7cf0a0,#36b45b);transition:width .1s linear}
 .timer.warn i{background:linear-gradient(90deg,#ffd166,#f0a21b)}
@@ -241,6 +258,10 @@ html[data-theme="dark"] .stage-btn.god{background:linear-gradient(135deg,#4a3c18
 .answers{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:11px}
 .answers.c3{grid-template-columns:repeat(3,1fr)}
 .answers.c6{grid-template-columns:repeat(3,1fr)}
+/* 5つの ときは 上に 3つ・下に 2つを まん中 そろえ */
+.answers.c5{grid-template-columns:repeat(6,1fr)}
+.answers.c5 .ans{grid-column:span 2}
+.answers.c5 .ans:nth-child(4){grid-column:2 / span 2}
 .ans{
   min-height:62px;font-size:28px;border-radius:16px;border:3.5px solid var(--panel-edge);
   background:linear-gradient(180deg,var(--panel),var(--panel2));box-shadow:var(--shadow);
@@ -260,8 +281,8 @@ html[data-theme="dark"] .stage-btn.god{background:linear-gradient(135deg,#4a3c18
   display:flex;align-items:center;justify-content:center}
 .keypad .k:active{transform:translateY(4px);box-shadow:none}
 .keypad .k.wide{grid-column:span 1}
-.keypad .k.enter{background:linear-gradient(180deg,#8ae6a2,var(--green));border-color:var(--green-d);color:#0c3a1c;font-size:19px}
-.keypad .k.del{background:linear-gradient(180deg,#f8c6a3,#e08b3c);border-color:#b96a1d;color:#3d1c06;font-size:19px}
+.keypad .k.enter{background:linear-gradient(180deg,#8ae6a2,var(--green));border-color:var(--green-d);color:#0c3a1c;font-size:18px;white-space:nowrap;padding:0 2px}
+.keypad .k.del{background:linear-gradient(180deg,#f8c6a3,#e08b3c);border-color:#b96a1d;color:#3d1c06;font-size:18px;white-space:nowrap;padding:0 2px}
 .keyin{
   margin-top:10px;min-height:62px;border-radius:16px;border:3.5px dashed var(--panel-edge);
   background:var(--panel);display:flex;align-items:center;justify-content:center;
@@ -274,7 +295,8 @@ html[data-theme="dark"] .stage-btn.god{background:linear-gradient(135deg,#4a3c18
 /* ひっさつ */
 .special-row{display:flex;gap:9px;align-items:stretch;margin-top:10px}
 .combo-box{flex:1;background:var(--panel);border:3px solid var(--panel-edge);border-radius:14px;padding:6px 10px;box-shadow:var(--shadow)}
-.combo-box .lab{font-size:11.5px;color:var(--ink2);display:flex;justify-content:space-between}
+.combo-box .lab{font-size:11.5px;color:var(--ink2);display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:6px}
+.combo-box .lab span{white-space:nowrap}
 .gauge{height:13px;border-radius:8px;background:rgba(0,0,0,.09);overflow:hidden;margin-top:3px;border:1.5px solid var(--panel-edge)}
 .gauge i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8fd6ff,#7a4fc4);transition:width .3s ease}
 .gauge.full i{background:linear-gradient(90deg,#ffe98a,#ff9d1c);animation:gfull .7s ease-in-out infinite}
@@ -311,7 +333,7 @@ html[data-theme="dark"] .modal .eq-eff{color:#7fe29a}
 
 /* ===================== 結果 ===================== */
 .result-head{text-align:center;padding:4px 0 2px}
-.result-head .big{font-size:clamp(26px,8vw,38px);color:#fff;
+.result-head .big{font-size:clamp(22px,6.2vw,36px);text-wrap:balance;color:#fff;
   text-shadow:0 2px 0 var(--gold-d),0 4px 0 var(--gold-d),0 6px 12px rgba(0,0,0,.3),2px 0 0 var(--gold-d),-2px 0 0 var(--gold-d),0 -2px 0 var(--gold-d)}
 .result-head .big.lose{text-shadow:0 2px 0 #5a6472,0 4px 0 #5a6472,0 6px 12px rgba(0,0,0,.3),2px 0 0 #5a6472,-2px 0 0 #5a6472,0 -2px 0 #5a6472}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
@@ -336,8 +358,8 @@ html[data-theme="dark"] .dotset{background:rgba(255,255,255,.07)}
 .miss .mex{font-size:12.5px;color:var(--ink2);line-height:1.6}
 
 /* 九九表 */
-.kk-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
-.kk-tab{min-height:40px;border-radius:11px;border:2.5px solid var(--panel-edge);background:var(--panel2);font-size:15px;box-shadow:var(--shadow)}
+.kk-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.kk-tab{white-space:nowrap;padding:0 2px;min-height:44px;border-radius:11px;border:2.5px solid var(--panel-edge);background:var(--panel2);font-size:15px;box-shadow:var(--shadow)}
 .kk-tab.on{background:linear-gradient(180deg,var(--gold-l),var(--gold));border-color:var(--gold-d);color:#4a2f06}
 .kk-list{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .kk-cell{background:var(--panel2);border:2.5px solid var(--panel-edge);border-radius:12px;padding:7px 4px;text-align:center}
@@ -351,9 +373,10 @@ html[data-theme="dark"] .kk-cell.weak{background:#4a2b28;border-color:#8a4a44}
 .zu-cell{background:var(--panel2);border:2.5px solid var(--panel-edge);border-radius:14px;padding:6px 4px;text-align:center;box-shadow:var(--shadow)}
 .zu-cell .za{width:100%;aspect-ratio:1;pointer-events:none}
 .zu-cell .za svg{width:100%;height:100%}
-.zu-cell .zn{font-size:10.5px;line-height:1.2;margin-top:2px}
-.zu-cell.un{filter:grayscale(1) brightness(.55);opacity:.7}
-.zu-cell.un .zn::after{content:" ？"}
+.zu-cell .zn{font-size:11.5px;line-height:1.2;margin-top:2px}
+/* まだ あっていない モンスターは かげだけ（だれかは あってからの おたのしみ） */
+.zu-cell.un .za img,.zu-cell.un .za svg{filter:brightness(0) opacity(.32)}
+.zu-cell.un .zn{color:var(--ink3)}
 .zu-big{text-align:center}
 .zu-big .za{width:min(82vw,330px);margin:0 auto}
 .zu-forms{display:flex;gap:7px;justify-content:center;margin:8px 0}
@@ -363,11 +386,38 @@ html[data-theme="dark"] .kk-cell.weak{background:#4a2b28;border-color:#8a4a44}
   background:linear-gradient(180deg,#bfe3ff 0%,#e4f4ff 56%,#c3e5a0 56%,#9fd47f 100%)}
 html[data-theme="dark"] .equip-stage{background:linear-gradient(180deg,#1c3350 0%,#2a4a73 56%,#2b5c39 56%,#1f4529 100%)}
 .equip-stage .pug-holder{width:100%}
+/* そうびの レベルで、パグの うしろに オーラが でる
+   Lv4〜 かぜ（あお）・Lv7〜 ほのお（オレンジ）・Lv10〜 ほし（むらさき＋きらきら）・Lv12 おうごん */
+.pug-holder{position:relative}
+.pug-holder .hero-img,#pug-actor .hero-img{position:relative;z-index:1}
+.aura{position:absolute;left:-2%;right:-2%;top:-4%;bottom:-2%;z-index:0;pointer-events:none;border-radius:50%}
+.aura.t1{background:radial-gradient(closest-side,rgba(110,200,255,.55) 30%,rgba(110,200,255,.85) 58%,rgba(110,200,255,.35) 78%,rgba(110,200,255,0))}
+.aura.t2{background:radial-gradient(closest-side,rgba(255,170,70,.6) 30%,rgba(255,120,40,.9) 58%,rgba(255,90,40,.35) 78%,rgba(255,90,40,0))}
+.aura.t3{background:radial-gradient(closest-side,rgba(200,150,255,.6) 30%,rgba(150,100,255,.92) 58%,rgba(120,90,255,.38) 78%,rgba(120,90,255,0))}
+.aura.t4{background:radial-gradient(closest-side,rgba(255,245,170,.7) 30%,rgba(255,205,50,.98) 58%,rgba(255,180,30,.45) 80%,rgba(255,190,40,0))}
+.aura.t3::after,.aura.t4::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 18% 30%,#fff 0 2px,transparent 3px),radial-gradient(circle at 80% 22%,#fff 0 2.5px,transparent 3.5px),
+    radial-gradient(circle at 70% 70%,#fff 0 2px,transparent 3px),radial-gradient(circle at 28% 76%,#fff 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 50% 10%,#fff 0 2px,transparent 3px)}
+@media (prefers-reduced-motion: no-preference){
+  .aura{animation:auraPulse 2.4s ease-in-out infinite}
+  .aura.t3::after,.aura.t4::after{animation:auraTwinkle 1.6s steps(2,end) infinite}
+  @keyframes auraPulse{0%,100%{transform:scale(.94);opacity:.8}50%{transform:scale(1.04);opacity:1}}
+  @keyframes auraTwinkle{0%{opacity:1}100%{opacity:.25}}
+}
+.eq-aura-name{position:absolute;top:8px;left:8px;z-index:3;background:var(--win-bg);color:#fff;border:2px solid var(--win-edge);border-radius:10px;padding:3px 9px;font-size:12px}
+.eq-aura-name:empty{display:none}
+/* この レベルで もっている そうびを、下に ならべて 見せる */
+.eq-shelf{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:8px;min-height:38px}
+.eq-shelf:empty::before{content:"まだ そうびは ないよ";font-size:12px;color:var(--ink2);align-self:center}
+.eq-shelf .it{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.78);border:2px solid var(--gold-d);padding:2px;box-shadow:0 2px 5px rgba(0,0,0,.2)}
+.eq-shelf .it img,.eq-shelf .it svg{width:100%;height:100%;object-fit:contain;display:block}
+.eq-shelf .it.new{animation:pi .55s cubic-bezier(.3,1.6,.5,1)}
 .slider-row{display:flex;align-items:center;gap:9px;margin-top:9px}
 .slider-row input[type=range]{flex:1;accent-color:var(--gold);height:30px}
 .slider-row .lv{min-width:66px;text-align:center;font-size:13px;background:var(--panel2);border:2.5px solid var(--panel-edge);border-radius:10px;padding:4px}
 .pose-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
-.pose-row .btn{min-height:38px;font-size:11.5px;padding:4px 2px;border-radius:11px}
+.pose-row .btn{min-height:44px;font-size:clamp(11px,3.1vw,12.5px);padding:4px 2px;border-radius:11px;white-space:nowrap}
 .pose-row .btn.on{background:linear-gradient(180deg,var(--gold-l),var(--gold));border-color:var(--gold-d);color:#4a2f06}
 .eq-list{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
 .eq-item{display:flex;gap:8px;align-items:center;background:var(--panel2);border:2.5px solid var(--panel-edge);border-radius:13px;padding:7px}
@@ -375,7 +425,7 @@ html[data-theme="dark"] .equip-stage{background:linear-gradient(180deg,#1c3350 0
 .eq-item .ic svg{width:100%;height:100%}
 .eq-item .tx{min-width:0}
 .eq-item .nm{font-size:12px;line-height:1.2}
-.eq-item .ef{font-size:10.5px;color:var(--green-d);line-height:1.25}
+.eq-item .ef{font-size:11.5px;color:var(--green-d);line-height:1.25}
 html[data-theme="dark"] .eq-item .ef{color:#7fe29a}
 .eq-item.off{opacity:.45;filter:grayscale(1)}
 .eq-item.off .nm::after{content:" （まだ）"}
@@ -386,18 +436,20 @@ html[data-theme="dark"] .eq-item .ef{color:#7fe29a}
 .set-row .t{font-size:14px}
 .set-row .d{font-size:11.5px;color:var(--ink2);margin-top:2px;line-height:1.5}
 .seg{display:flex;border:2.5px solid var(--panel-edge);border-radius:11px;overflow:hidden;flex:none}
-.seg button{padding:7px 11px;font-size:12.5px;background:var(--panel2)}
+.seg button{min-height:44px;padding:8px 12px;font-size:12.5px;background:var(--panel2)}
 .seg button.on{background:linear-gradient(180deg,var(--gold-l),var(--gold));color:#4a2f06}
 .danger-note{background:#fff0d6;border:2.5px dashed var(--gold-d);border-radius:12px;padding:9px;font-size:12px;color:#7a5410;line-height:1.6;margin-top:8px}
 html[data-theme="dark"] .danger-note{background:#4a3a18;color:#ffdf9a}
-.testbadge{position:fixed;left:8px;bottom:calc(8px + var(--safe-b));z-index:70;background:#e4453f;color:#fff;border-radius:10px;padding:5px 9px;font-size:11px;box-shadow:0 3px 10px rgba(0,0,0,.35);display:none}
+/* テストの しるしは 画面の いちばん 上の まん中に 小さく。おしても 下の ボタンが おせる */
+.testbadge{position:fixed;left:50%;transform:translateX(-50%);top:calc(1px + env(safe-area-inset-top, 0px));z-index:70;background:#e4453f;color:#fff;border-radius:0 0 9px 9px;padding:1px 9px 2px;font-size:11px;box-shadow:0 2px 6px rgba(0,0,0,.3);display:none;pointer-events:none;opacity:.88}
 .testbadge.on{display:block}
 
 /* トースト */
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + var(--safe-b));z-index:95;
+/* お知らせは 画面の 上に 出す（下の ボタンに かぶらないように） */
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top, 0px));bottom:auto;z-index:95;
   background:var(--win-bg);color:#fff;border:2.5px solid var(--win-edge);border-radius:13px;padding:9px 15px;font-size:13.5px;
   box-shadow:0 6px 18px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:90vw;text-align:center}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(-6px)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(6px)}
 
 /* アニメーション（パグ） */
 @media (prefers-reduced-motion: no-preference){
@@ -494,8 +546,10 @@ html[data-theme="dark"] .danger-note{background:#4a3a18;color:#ffdf9a}
 
 html.land .wrap{max-width:1500px;padding:8px 14px calc(12px + var(--safe-b))}
 /* よこ画面の バトルは 画面の まん中に おく（テレビで 下が あきすぎないように） */
-html.land #screen-battle.active{display:flex;flex-direction:column;justify-content:center;
-  min-height:calc(100vh - 22px);min-height:calc(100dvh - 22px)}
+/* よこ画面の バトルは 2れつ：ひだりに 上の ボタンと けしき、みぎに 問題と こたえ（上から下まで ぜんぶ つかう） */
+html.land #screen-battle.active{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr);column-gap:14px;row-gap:6px;align-content:center;
+  height:calc(100vh - 22px);height:calc(100dvh - 22px);min-height:300px;max-height:700px;margin:auto 0}
 html.land .panel{margin:8px 0;padding:10px}
 html.land .title-wrap{padding:0}
 html.land .game-title{font-size:clamp(22px,3.1vw,36px)}
@@ -511,11 +565,11 @@ html.land .hm-menu .btn{flex:1 1 44%}
 html.land .stage-grid{grid-template-columns:repeat(5,1fr)}
 
 /* ---- バトル ---- */
-html.land .b-head{margin:0 0 6px}
-html.land .battle-main{display:flex;gap:14px;align-items:stretch;
-  height:calc(100vh - 96px);height:calc(100dvh - 96px);min-height:320px;max-height:660px}
-html.land .b-left{flex:1.45 1 0;min-width:0;display:flex;align-items:center}
-html.land .b-right{flex:1 1 0;min-width:0;display:flex;flex-direction:column;min-height:0}
+html.land .battle-main{display:contents}
+html.land .b-head{grid-column:1;grid-row:1;margin:0;min-width:0}
+html.land .b-head .stage-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.land .b-left{grid-column:1;grid-row:2;min-width:0;min-height:0;display:flex;align-items:center}
+html.land .b-right{grid-column:2;grid-row:1 / span 2;min-width:0;display:flex;flex-direction:column;min-height:0}
 /* よこ画面でも バトル画面の かたちは よこ長の まま。
    （たてに のばすと、キャラが 下に ちいさく ならんで 上が あいて しまうため） */
 html.land .arena{width:100%;height:auto;aspect-ratio:10/6.4;max-height:100%;min-height:0;margin:auto 0}
@@ -533,18 +587,25 @@ html.land .keypad [data-k="del"]{order:11;grid-column:span 2}
 html.land .keypad [data-k="ok"]{order:12;grid-column:span 3}
 html.land .keyin{flex:0 0 auto;margin-top:0;min-height:42px;font-size:28px}
 html.land .keyin.empty{font-size:15px}
+/* よこ画面の にゅうりょくは、すうじが しきの「？」の ところに 出るので、下の 入れものは しまって キーを 大きく する */
+html.land #screen-battle.pad-mode .keyin{display:none}
+html.land .keypad .k{min-height:44px}
 
 /* せの ひくい よこ画面（スマホを よこに した とき）は もっと つめる */
 @media (orientation:landscape) and (max-height:520px){
+  /* （こたえと となえかたは、しきの「？」の ところと よみあげで つたえる） */
   html.land .q-sub{display:none}
-  html.land .q-card{padding:6px 10px 8px}
+  html.land .q-card{padding:5px 8px 7px}
   html.land .q-text{font-size:clamp(24px,5.4vh,38px)}
-  html.land .special-row{margin-top:7px}
+  html.land .timer{margin-top:5px;height:12px}
+  html.land #answer-area{margin-top:6px;gap:6px}
+  html.land .keypad,html.land .answers{gap:6px}
+  html.land .special-row{margin-top:6px}
   html.land .combo-box{padding:4px 9px}
-  html.land .combo-box .lab{font-size:10.5px}
+  html.land .combo-box .lab{font-size:11px}
   html.land .gauge{height:10px}
-  html.land .btn-special{min-width:104px;font-size:12.5px;min-height:40px}
-  html.land .keypad .k{min-height:28px}
+  html.land .btn-special{min-width:104px;font-size:12.5px;min-height:44px}
+  html.land .keypad .k{min-height:42px}
   html.land .keyin{min-height:36px;font-size:24px}
 }
 html.land .special-row{flex:0 0 auto;margin-top:9px}
@@ -570,6 +631,7 @@ html.land .eq-list{grid-template-columns:1fr 1fr}
 html.land .zu-grid{grid-template-columns:repeat(6,1fr)}
 html.land .kk-list{grid-template-columns:repeat(5,1fr)}
 html.land .kk-tabs{grid-template-columns:repeat(9,1fr)}
+html.land .kk-tab{font-size:clamp(12px,1.5vw,15px)}
 html.land .zu-big .za{width:min(40vw,300px)}
 
 /* ひろい 画面（テレビ など）では もっと 大きく */
@@ -591,6 +653,20 @@ html.land .zu-big .za{width:min(40vw,300px)}
 @media (max-width:360px){
   .ans{min-height:54px;font-size:24px}
   .stage-btn .mini{width:44px;height:44px}
+}
+/* せの ひくい たて画面（360×640 など）の バトルは、下まで 1画面に おさめる。
+   バトルの けしきを すこし ひくく して、にゅうりょくの すうじは しきの「？」の ところに 出す */
+@media (orientation:portrait) and (max-height:740px){
+  html:not(.land) #screen-battle .arena{min-height:0;aspect-ratio:auto;height:215px;height:clamp(150px,calc(100vh - 470px),215px);height:clamp(150px,calc(100dvh - 470px),215px)}
+  html:not(.land) #screen-battle .q-card{margin-top:8px;padding:7px 10px 9px}
+  html:not(.land) #screen-battle .timer{margin-top:6px}
+  html:not(.land) #screen-battle.pad-mode .keyin{display:none}
+  html:not(.land) #screen-battle .keypad{margin-top:8px;gap:6px}
+  html:not(.land) #screen-battle .keypad .k{min-height:46px;font-size:23px}
+  html:not(.land) #screen-battle .answers{margin-top:8px}
+  html:not(.land) #screen-battle .special-row{margin-top:8px}
+  html:not(.land) #screen-battle .combo-box{padding:4px 9px}
+  html:not(.land) #screen-battle .btn-special{min-height:48px}
 }
 
 /* ===== きょうの ミッション（あさ・よる） ===== */
@@ -629,7 +705,7 @@ html[data-theme="dark"] .daily-btn.pm{background:linear-gradient(180deg,#2b3557,
 .stamp{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0;border-radius:10px;
   border:2px dashed var(--panel-edge);background:var(--panel2);color:var(--ink3)}
 .stamp b{font-size:17px;line-height:1}
-.stamp i{font-style:normal;font-size:9.5px}
+.stamp i{font-style:normal;font-size:11px}
 .stamp.on{border-style:solid;border-color:var(--gold-d);background:#fff3d6;color:var(--ink2)}
 html[data-theme="dark"] .stamp.on{background:#4a3a14}
 .stamp.today{outline:3px solid var(--blue);outline-offset:1px}
@@ -658,7 +734,7 @@ html.land .today-btns{grid-template-columns:1fr 1fr}
     <div class="today-btns">
       <button class="daily-btn am" id="btn-daily-am">
         <span class="ic">☀️</span>
-        <span class="tx"><b>あさ チャレンジ</b><i>きょうの だんを 10もん・やく2ふん</i></span>
+        <span class="tx"><b>あさ チャレンジ</b><i>きょうの だんを 10もん・やく1ぷん</i></span>
         <span class="st" id="st-am"></span>
       </button>
       <button class="daily-btn pm" id="btn-daily-pm">
@@ -741,8 +817,11 @@ html.land .today-btns{grid-template-columns:1fr 1fr}
 
   <div class="b-right">
   <div class="q-card">
-    <button class="q-speak" id="btn-replay-voice" aria-label="もういちど よむ">🔁</button>
-    <div class="q-text" id="q-text"><span>3</span><span>×</span><span>7</span><span>=</span><span class="qm">?</span></div>
+    <div class="q-top">
+      <span class="q-side" aria-hidden="true"></span>
+      <div class="q-text" id="q-text"><span>3</span><span>×</span><span>7</span><span>=</span><span class="qm">?</span></div>
+      <button class="q-speak" id="btn-replay-voice" aria-label="もういちど よむ">🔁</button>
+    </div>
     <div class="q-sub" id="q-sub">はやく こたえると かいしんの いちげき！</div>
     <div class="timer" id="timer"><div class="fastzone" id="fastzone"></div><i id="timer-fill"></i><b id="timer-num">10</b></div>
   </div>
@@ -806,7 +885,7 @@ html.land .today-btns{grid-template-columns:1fr 1fr}
   <div class="panel">
     <div class="kk-tabs" id="kk-tabs"></div>
     <div class="kk-list" id="kk-list"></div>
-    <p class="hint">赤い ところは、まちがえた ことが ある 九九だよ。タップ すると こえで よむよ。</p>
+    <p class="hint">あかい ところは、まちがえた ことが ある 九九だよ。タップ すると こえで よむよ。</p>
   </div>
 </section>
 
@@ -841,8 +920,10 @@ html.land .today-btns{grid-template-columns:1fr 1fr}
   <div class="equip-main">
   <div class="eqs-left">
   <div class="equip-stage">
+    <div class="eq-aura-name" id="eq-aura-name"></div>
     <div class="pug-holder" id="equip-pug"></div>
   </div>
+  <div class="eq-shelf" id="eq-shelf" aria-label="この レベルで もっている そうび"></div>
   <div class="panel">
     <div class="slider-row">
       <span style="font-size:12px">0</span>
@@ -870,15 +951,15 @@ html.land .today-btns{grid-template-columns:1fr 1fr}
   </div>
   <div class="panel">
     <div class="set-row">
-      <div><div class="t">こたえかた</div><div class="d">「えらぶ」は 4つから えらぶ。「にゅうりょく」は すうじを 打つよ。</div></div>
+      <div><div class="t">こたえかた</div><div class="d">「えらぶ」は ボタンから こたえを えらぶ。「にゅうりょく」は すうじを おして こたえるよ。</div></div>
       <div class="seg" id="seg-mode"><button data-v="choice">えらぶ</button><button data-v="pad">にゅうりょく</button></div>
     </div>
     <div class="set-row">
-      <div><div class="t">おと（SE・BGM）</div><div class="d">こうげきや せいかいの おと。</div></div>
+      <div><div class="t">こうかおん</div><div class="d">こうげきや せいかいの おと。（きょくは すぐ したで きりかえ）</div></div>
       <div class="seg" id="seg-sound"><button data-v="on">オン</button><button data-v="off">オフ</button></div>
     </div>
     <div class="set-row">
-      <div><div class="t">BGM（曲）</div><div class="d">ステージ ごとに ちがう 曲が ながれるよ。</div></div>
+      <div><div class="t">きょく</div><div class="d">ステージ ごとに ちがう きょくが ながれるよ。</div></div>
       <div class="seg" id="seg-bgm"><button data-v="on">オン</button><button data-v="off">オフ</button></div>
     </div>
     <div class="set-row">
@@ -886,7 +967,7 @@ html.land .today-btns{grid-template-columns:1fr 1fr}
       <div class="seg" id="seg-voice"><button data-v="on">オン</button><button data-v="off">オフ</button></div>
     </div>
     <div class="set-row">
-      <div><div class="t">がめんの むき</div><div class="d">「よこ」に すると テレビや パソコンで 大きく あそべるよ。「じどう」は 画面に あわせて 切りかわる。</div></div>
+      <div><div class="t">がめんの むき</div><div class="d">「よこ」に すると テレビや パソコンで おおきく あそべるよ。「じどう」は がめんに あわせて かわるよ。</div></div>
       <div class="seg" id="seg-layout"><button data-v="auto">じどう</button><button data-v="port">たて</button><button data-v="land">よこ</button></div>
     </div>
     <div class="set-row">
@@ -894,19 +975,19 @@ html.land .today-btns{grid-template-columns:1fr 1fr}
       <div class="seg" id="seg-theme"><button data-v="auto">じどう</button><button data-v="light">あかるい</button><button data-v="dark">くらい</button></div>
     </div>
     <div class="set-row">
-      <div><div class="t">1もんの じかん</div><div class="d">みじかいほど むずかしい。</div></div>
+      <div><div class="t">1もんの じかん</div><div class="d">みじかいほど むずかしい。（いなずまランクから さきは、じかんが きまっているよ）</div></div>
       <div class="seg" id="seg-time"><button data-v="relax">ゆっくり</button><button data-v="normal">ふつう</button><button data-v="fast">はやい</button></div>
     </div>
   </div>
 
   <div class="panel">
-    <h2>🧪 テスト用（おとなの ひと むけ）</h2>
+    <h2>🧪 テストよう（おとなの ひと むけ）</h2>
     <div class="set-row">
       <div><div class="t">ぜんステージ＆ぜんそうび かいほう モード</div>
-           <div class="d">ぜんぶの ステージと そうびを すぐ ためせる モード。<b>ふだんの セーブデータは こわれません</b>（べつの 場所で うごきます）。オフに すれば もとの データに もどります。</div></div>
+           <div class="d">ぜんぶの ステージと そうびを すぐ ためせる モード。<b>ふだんの セーブデータは こわれません</b>（べつの ばしょで うごきます）。オフに すれば もとの データに もどります。</div></div>
       <div class="seg" id="seg-test"><button data-v="off">オフ</button><button data-v="on">オン</button></div>
     </div>
-    <div class="danger-note">テストモードの あいだは、画面の ひだり下に 赤い しるしが 出ます。この モード中の せいせきは ほぞん されません。</div>
+    <div class="danger-note">テストモードの あいだは、がめんの いちばん うえに あかい しるしが でます。この モードの あいだの せいせきは ほぞん されません。</div>
     <div class="row" style="margin-top:10px">
       <button class="btn sm red" id="btn-reset">🗑️ さいしょから やりなおす</button>
     </div>
@@ -1163,18 +1244,18 @@ function pugFaceSets(u){
    パグと おなじ ざひょう（viewBox 0 0 460 400）に 合わせて ある
    =========================================================== */
 var EQUIP = [
-  {n:1, id:'bandana', name:'ゆうきの バンダナ',   effect:'こうげき力 ＋2',   note:'赤い ぬの。こころが つよく なる。'},
-  {n:2, id:'shield',  name:'はがねの たて',       effect:'かいしんが 出やすく なる',               note:'はやく こたえた ときの かいしん が 出やすく なる。'},
+  {n:1, id:'bandana', name:'ゆうきの バンダナ',   effect:'こうげきりょく ＋2',   note:'あかい ぬの。こころが つよく なる。'},
+  {n:2, id:'shield',  name:'はがねの たて',       effect:'かいしんが でやすく なる',               note:'はやく こたえた ときの かいしん が でやすく なる。'},
   {n:3, id:'hat',     name:'ゆうしゃの ぼうし',   effect:'ライフ ＋1（ハートが ふえる）',   note:'はねかざりが かっこいい ぼうし。'},
-  {n:4, id:'boots',   name:'はやての ブーツ',     effect:'時間 ＋1びょう／こうげき力 ＋1',   note:'風のように はやく 走れる。'},
-  {n:5, id:'cape',    name:'ゆうしゃの 赤マント', effect:'かいふく 2ばい',             note:'ひるがえる 赤い マント。'},
+  {n:4, id:'boots',   name:'はやての ブーツ',     effect:'じかん ＋1びょう／こうげきりょく ＋1',   note:'かぜのように はやく はしれる。'},
+  {n:5, id:'cape',    name:'ゆうしゃの あかマント', effect:'かいふく 2ばい',             note:'ひるがえる あかい マント。'},
   {n:6, id:'armor',   name:'ミスリル よろい',     effect:'ライフ ＋1（ハートが ふえる）',             note:'かるくて かたい ぎんいろの よろい。'},
-  {n:7, id:'sword',   name:'ほのおの けん',       effect:'こうげき力 ＋3',             note:'ほのおが もえる けん。'},
-  {n:8, id:'glove',   name:'パワー グローブ',     effect:'れんぞく ボーナス 2ばい',   note:'うでの 力が ぐんと 上がる。'},
-  {n:9, id:'gun',     name:'レーザーガン',        effect:'えらぶ 答えが 1つ へる／こうげき ＋1',        note:'せなかの ほうだい。まよいが へる。'},
+  {n:7, id:'sword',   name:'ほのおの けん',       effect:'こうげきりょく ＋3',             note:'ほのおが もえる けん。'},
+  {n:8, id:'glove',   name:'パワー グローブ',     effect:'スコアの れんぞく ボーナス 2ばい',   note:'うでの ちからが ぐんと あがる。'},
+  {n:9, id:'gun',     name:'レーザーガン',        effect:'えらぶ こたえが 1つ へる／こうげき ＋1',        note:'せなかの ほうだい。まよいが へる。'},
   {n:10,id:'crown',   name:'おうさまの かんむり', effect:'スコア 1.5ばい',             note:'ぼうしの かわりに かがやく。'},
-  {n:11,id:'wand',    name:'ほしぞらの つえ',     effect:'ビームが 1つ はやく たまる',  note:'せなかの つえ。ほしの 力。'},
-  {n:12,id:'excalibur',name:'でんせつの 黄金聖剣',effect:'こうげき力 ＋6／神々の オーラ', note:'ぜんぶ クリアした ものだけが 持てる。'}
+  {n:11,id:'wand',    name:'ほしぞらの つえ',     effect:'ビームが 1つ はやく たまる',  note:'せなかの つえ。ほしの ちから。'},
+  {n:12,id:'excalibur',name:'でんせつの おうごんせいけん',effect:'こうげきりょく ＋6／かみがみの オーラ', note:'ぜんぶ クリアした ものだけが もてる。'}
 ];
 
 function equipDefs(u){
@@ -1206,7 +1287,7 @@ function equipDefs(u){
   + '<linearGradient id="eFlame'+u+'" x1="0" y1="1" x2="0" y2="0">'
   +  '<stop offset="0%" stop-color="#FFE98A"/><stop offset="35%" stop-color="#FF9F1C"/>'
   +  '<stop offset="70%" stop-color="#FF5A1F"/><stop offset="100%" stop-color="#E42A12"/></linearGradient>'
-  /* 神々の オーラ */
+  /* かみがみの オーラ */
   + '<radialGradient id="eAura'+u+'" cx="50%" cy="50%" r="50%">'
   +  '<stop offset="0%" stop-color="rgba(255,250,210,0)"/><stop offset="62%" stop-color="rgba(255,226,120,.30)"/>'
   +  '<stop offset="86%" stop-color="rgba(255,196,60,.42)"/><stop offset="100%" stop-color="rgba(255,180,40,0)"/></radialGradient>'
@@ -1282,7 +1363,7 @@ function eqBootsFar(u){
 function eqBootHind(u){ return '<g class="eq eq-boot">' + bootOne(101,340,0.95,false,u) + '</g>'; }
 function eqBootFore(u){ return '<g class="eq eq-boot">' + bootOne(242,343,0.95,false,u) + '</g>'; }
 
-/* ---------- 5 ゆうしゃの 赤マント（体の うしろ） ---------- */
+/* ---------- 5 ゆうしゃの あかマント（体の うしろ） ---------- */
 function eqCape(u){
   return '<g class="eq eq-cape">'
   + '<path class="cape-cloth" d="M252 186 C204 162 136 166 92 194 C46 222 22 280 14 342 C46 324 76 324 102 340 C130 322 160 320 188 338 C214 318 244 318 266 332 C278 276 278 220 252 186Z" '
@@ -1406,7 +1487,7 @@ function swordArt(u, gold){
   return s + '</g>';
 }
 
-/* ---------- 12 神々の オーラ ---------- */
+/* ---------- 12 かみがみの オーラ ---------- */
 function eqAura(u){
   return '<g class="eq eq-aura">'
   + '<ellipse class="aura-ring" cx="214" cy="212" rx="228" ry="200" fill="url(#eAura'+u+')"/>'
@@ -2282,7 +2363,7 @@ var POSE_TF = {
   victory: {root:'rotate(-5 160 352)',                 fore:'rotate(-34 240 258)',  head:'rotate(-6 300 238)',  weapon:'translate(292,326) rotate(-6)'}
 };
 var PUG_POSES = ['idle','charge','attack','beam','hurt','heal','jump','run','victory','lose'];
-var POSE_LABEL = {idle:'まちかまえ', charge:'きあい', attack:'こうげき', beam:'ビーム', hurt:'ダメージ', heal:'かいふく', jump:'ジャンプ', run:'はしる', victory:'かった！', lose:'まけた…'};
+var POSE_LABEL = {idle:'かまえ', charge:'きあい', attack:'こうげき', beam:'ビーム', hurt:'ダメージ', heal:'かいふく', jump:'ジャンプ', run:'はしる', victory:'かった！', lose:'まけた…'};
 
 /* ===========================================================
    主人公の 絵：あたらしい 3D風パグの ポーズ10種＋ひょうじょう4種
@@ -2700,15 +2781,19 @@ if('speechSynthesis' in window){
   window.speechSynthesis.onvoiceschanged = pickVoice;
 }
 /* よみあげる。onDone は おわった ときに よばれる。はじめられたら true */
-function speak(text, rate, onDone){
-  if(!VOICE_ON || !('speechSynthesis' in window)){ return false; }
+/* force：子どもが 自分で おした「よむ」ボタンは、よみあげオフでも よむ */
+var speakGen = 0;   /* よみあげの ばんごう。けした 古い よみあげの「おわった」は むしする */
+function speak(text, rate, onDone, force){
+  if((!VOICE_ON && !force) || !('speechSynthesis' in window)){ return false; }
   try{
+    speakGen++;
     window.speechSynthesis.cancel();
+    var gen = speakGen;
     var u = new SpeechSynthesisUtterance(text);
     u.lang = 'ja-JP'; u.rate = rate || 1.0; u.pitch = 1.12; u.volume = 1;
     if(jaVoice) u.voice = jaVoice;
     var done = false;
-    function fin(){ if(done) return; done = true; if(speakTimer){ clearTimeout(speakTimer); speakTimer = null; } if(onDone) onDone(); }
+    function fin(){ if(done) return; done = true; if(gen !== speakGen) return; if(speakTimer){ clearTimeout(speakTimer); speakTimer = null; } if(onDone) onDone(); }
     u.onend = fin; u.onerror = fin;
     /* ブラウザが おわりを 教えて くれない ときの ほけん */
     speakTimer = setTimeout(fin, 700 + text.length * 170);
@@ -2717,6 +2802,7 @@ function speak(text, rate, onDone){
   }catch(e){ return false; }
 }
 function speakStop(){
+  speakGen++;   /* いま よんでいる ものの「おわった」は もう よばない */
   if('speechSynthesis' in window){ try{ window.speechSynthesis.cancel(); }catch(e){} }
   if(speakTimer){ clearTimeout(speakTimer); speakTimer = null; }
 }
@@ -2901,8 +2987,22 @@ function dayNum(d){
   d = d || new Date();
   return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
 }
-/* いまが「あさ」か「よる」か。ひる12時より まえが あさ。 */
-function slotNow(){ return (new Date()).getHours() < 12 ? 'am' : 'pm'; }
+/* いまが「あさ」か「よる」か。ごご3時より まえが あさ、ごご3時からが よる（がっこうから かえったら よる）。 */
+function slotNow(){ return (new Date()).getHours() < 15 ? 'am' : 'pm'; }
+/* じかんに あった あいさつ */
+function greetNow(){
+  var h = (new Date()).getHours();
+  if(h >= 5 && h < 11) return '☀️ おはよう！';
+  if(h >= 11 && h < 17) return '🌤️ こんにちは！';
+  if(h >= 17) return '🌙 こんばんは！';
+  return '🌙 よふかし だね。';
+}
+/* いま つづいている れんぞく日すう（きのうも きょうも あそんで いなければ 0） */
+function streakNow(){
+  var last = P().lastDay;
+  if(last === dayKey() || last === dayKey(new Date(Date.now() - 86400000))) return P().streak || 0;
+  return 0;
+}
 var SLOT_NAME  = {am:'あさ', pm:'よる'};
 var SLOT_ICON  = {am:'☀️', pm:'🌙'};
 var DAILY_Q    = 10;            /* 1かいの ミッションは 10もん */
@@ -3001,15 +3101,17 @@ function pruneDaily(){
   P().daily = keep;
 }
 /* ミッションを おえた ときの きろく。もどり値で おいわいの ないようが わかる。 */
-function recordDaily(slot, score){
-  var k = dayKey(), d = P().daily[k] || {am:0, pm:0};
+/* when：ミッションを はじめた じこく。よる 11じ58ふんに はじめて 0じ01ふんに おわっても、はじめた 日の きろくに する */
+function recordDaily(slot, score, when){
+  var base = when ? new Date(when) : new Date();
+  var k = dayKey(base), d = P().daily[k] || {am:0, pm:0};
   var firstToday = !d.am && !d.pm;
   d[slot] = 1;
   if(score > (d.s || 0)) d.s = score;
   P().daily[k] = d;
   var res = {firstToday:firstToday, both:!!(d.am && d.pm), streak:P().streak || 0, medal:null, restart:false};
   if(firstToday){
-    var y = dayKey(new Date(Date.now() - 86400000));
+    var y = dayKey(new Date(base.getTime() - 86400000));
     if(P().lastDay === y){ P().streak = (P().streak || 0) + 1; }
     else { res.restart = (P().streak || 0) >= 2; P().streak = 1; }
     if(P().streak > (P().bestStreak || 0)) P().bestStreak = P().streak;
@@ -3046,10 +3148,10 @@ function pugStats(){
      ＝ どんなに すすんでも 5かい まちがえたら おしまい。 */
   var s = {maxHP:3, atk:4, barrier:0, timeBonus:0, healMul:1, comboMul:1,
            choiceMinus:0, scoreMul:1, gaugeNeed:5, critBonus:0, level:L};
-  if(L >= 1) s.atk += 2;          /* バンダナ：こうげき力 */
+  if(L >= 1) s.atk += 2;          /* バンダナ：こうげきりょく */
   if(L >= 2) s.critBonus += 0.08; /* たて：かいしんが 出やすい */
   if(L >= 3) s.maxHP += 1;        /* ぼうし：ライフ ＋1 → 4こ */
-  if(L >= 4){ s.timeBonus += 1; s.atk += 1; }  /* ブーツ：時間 ＋1びょう・こうげき力 ＋1 */
+  if(L >= 4){ s.timeBonus += 1; s.atk += 1; }  /* ブーツ：じかん ＋1びょう・こうげきりょく ＋1 */
   if(L >= 5) s.healMul = 2;       /* マント：かいふく 2ばい */
   if(L >= 6) s.maxHP += 1;        /* よろい：ライフ ＋1 → 5こ（ここが さいだい） */
   if(L >= 7) s.atk += 3;
@@ -3290,11 +3392,11 @@ function toast(msg, ms){
   if(toastTimer) clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ t.classList.remove('show'); }, ms || 2000);
 }
-function ask(title, text, onYes){
+function ask(title, text, onYes, onNo){
   $('ask-title').textContent = title; $('ask-text').textContent = text;
   var m = $('modal-ask'); m.classList.add('on');
   $('ask-yes').onclick = function(){ m.classList.remove('on'); SFX.tap(); onYes(); };
-  $('ask-no').onclick  = function(){ m.classList.remove('on'); SFX.tap(); };
+  $('ask-no').onclick  = function(){ m.classList.remove('on'); SFX.tap(); if(onNo) onNo(); };
 }
 
 /* ---------- パグの ポーズ を かえる ---------- */
@@ -3316,9 +3418,13 @@ function applyPose(holder, pose){
     else el.removeAttribute('transform');
   }
 }
+/* そうびの レベル → オーラの だんかい（0 なし／1 かぜ／2 ほのお／3 ほし／4 おうごん） */
+function auraTier(level){ return level >= 12 ? 4 : level >= 10 ? 3 : level >= 7 ? 2 : level >= 4 ? 1 : 0; }
+var AURA_NAME = ['', '🌀 かぜの オーラ', '🔥 ほのおの オーラ', '✨ ほしの オーラ', '👑 おうごんの オーラ'];
 function renderPug(holderId, level, pose, uid){
   var h = $(holderId); if(!h) return;
-  h.innerHTML = pugComposite(uid || holderId, level, pose || 'idle');
+  var t = auraTier(level);
+  h.innerHTML = (t ? '<div class="aura t' + t + '" aria-hidden="true"></div>' : '') + pugComposite(uid || holderId, level, pose || 'idle');
 }
 
 /* ===========================================================
@@ -3329,8 +3435,8 @@ var homePoseTimer = null;
 function renderToday(){
   var d = dailyRec(), slot = slotNow(), i;
   var sb = $('streak-box');
-  $('streak-n').textContent = P().streak || 0;
-  sb.classList.toggle('hot', (P().streak || 0) >= 3);
+  $('streak-n').textContent = streakNow();
+  sb.classList.toggle('hot', streakNow() >= 3);
 
   $('st-am').textContent = d.am ? '✅' : '';
   $('st-pm').textContent = d.pm ? '✅' : '';
@@ -3361,9 +3467,9 @@ function renderToday(){
   var dan = todayDan(), nw = dueFacts(99).length, msg;
   if(d.am && d.pm) msg = '💮 きょうは あさも よるも できたね！ はなまる！ また あした あおう。';
   else if(slot === 'am') msg = d.am ? '☀️ あさは おわったよ。よるに もう いっかい あおうね。'
-                                    : '☀️ おはよう！ きょうは ' + dan + 'の だんだよ。まずは あさ チャレンジ！';
+                                    : greetNow() + ' きょうは ' + dan + 'の だんだよ。まずは あさ チャレンジ！';
   else msg = d.pm ? '🌙 よるも おわったよ。よく がんばったね！'
-                  : '🌙 こんばんは！ よる チャレンジで にがてを やっつけよう。'
+                  : greetNow() + ' よる チャレンジで にがてを やっつけよう。'
                     + (nw ? '（いま にがては ' + nw + 'もん）' : '');
   $('today-msg').textContent = msg;
   var tot = 'つうさん：' + (P().days || 0) + '日 あそんだ ／ ' + (P().totalQ || 0) + 'もん せいかい';
@@ -3404,7 +3510,7 @@ function renderHome(){
   else if(n9 < 9) msg = '1〜9の だんを ぜんぶ クリア すると「ぜんぶ ミックス」が ひらくよ。（あと ' + (9-n9) + ' だん）';
   else if(!cs2[10]) msg = 'ミックスの まおうを たおすと「ようせいランク」が ひらくよ！';
   else if(!cs2[11]) msg = 'ようせいを こえると「かみさまランク」が まっている！';
-  else if(!cs2[12]) msg = 'かみさまを たおすと、でんせつの 黄金聖剣（おうごんせいけん）が 手に 入るよ。';
+  else if(!cs2[12]) msg = 'かみさまを たおすと、でんせつの おうごんせいけんが てに はいるよ。';
   else if(!cs2[17]) {
     var nextR = null;
     for(var r = 13; r <= 17; r++){ if(!cs2[r]){ nextR = stageById(r); break; } }
@@ -3416,9 +3522,11 @@ function renderHome(){
   var w = weakList();
   $('btn-train-home').style.display = w.length ? '' : 'none';
 }
+var homeTapN = 0;
 function homePugReact(){
   audioReady(); SFX.bark();
-  applyPose($('home-pug'), 'joy');
+  homeTapN++;
+  applyPose($('home-pug'), homeTapN % 2 ? 'joy' : 'jump');   /* なでると よろこぶ・ジャンプ を こうたいで */
   if(homePoseTimer) clearTimeout(homePoseTimer);
   homePoseTimer = setTimeout(function(){ applyPose($('home-pug'), 'idle'); }, 1200);
 }
@@ -3480,6 +3588,11 @@ function makeChoices(a, b, count){
   return shuffle(out);
 }
 
+/* バトルの つづきの よやく：やめたり、つぎの バトルが はじまったり したら うごかない */
+function bt(fn, ms){
+  var mine = S;
+  return setTimeout(function(){ if(S === mine && !(mine && mine.quit)) fn(); }, ms);
+}
 function startBattle(stageId, mode, trainFacts, slot){
   var st = stageById(stageId);
   var ps = pugStats();
@@ -3495,8 +3608,8 @@ function startBattle(stageId, mode, trainFacts, slot){
     maxHP:lifeMax, hp:lifeMax,
     barrier:ps.barrier, barrierMax:ps.barrier,
     stats:ps,
-    enemyMax: mode === 'train' ? 90 : st.hp,
-    enemyHP:  mode === 'train' ? 90 : st.hp,
+    enemyMax: enemyHPFor(st, mode, ps),
+    enemyHP:  enemyHPFor(st, mode, ps),
     forms: mode === 'train' ? 1 : st.forms, form:1,
     combo:0, maxCombo:0, correct:0, miss:0, crits:0, used:0,
     gauge:0,
@@ -3508,13 +3621,14 @@ function startBattle(stageId, mode, trainFacts, slot){
   /* きょうの ミッション：10もんで かならず おわる みじかい バトル */
   if(S.mode === 'daily'){
     S.slot = slot || slotNow();
+    S.startedAt = Date.now();   /* はじめた じこく（日づけを またいでも はじめた 日に きろく する） */
     S.qLimit = DAILY_Q; S.qDone = 0;
     S.forms = 1;
     /* ミッションは「みじかく・かならず さいごまで」。
        ライフは 5こで やさしめ、てきの HPは 8もん せいかいで たおせる ちょうどの 大きさ。 */
     S.maxHP = S.hp = 5;
-    S.enemyMax = S.enemyHP = 90;
-    S.dailyDmg = 10;            /* 1もん せいかい ＝ 10。9もんで ちょうど 0になる */
+    S.enemyMax = S.enemyHP = 100;
+    S.dailyDmg = 10;            /* 1もん せいかい ＝ 10。10もん ぜんぶ せいかいで ちょうど 0 */
   }
   S.deck = buildDeck(st, S.trainFacts);
   /* 10もんを 1かいずつ、きめた じゅんばんで（deckは うしろから とるので ぎゃくに 入れる） */
@@ -3539,7 +3653,7 @@ function startBattle(stageId, mode, trainFacts, slot){
   renderPug('pug-actor', equipLevel(), 'idle', 'battle');
   /* バトル かいし：パグが はしって 登場する */
   applyPose($('pug-actor'), 'run');
-  setTimeout(function(){
+  bt(function(){
     var im = $('pug-actor').querySelector('img.hero-img');
     if(im && im.getAttribute('data-pose') === 'run') applyPose($('pug-actor'), 'idle');
   }, 620);
@@ -3547,10 +3661,28 @@ function startBattle(stageId, mode, trainFacts, slot){
   updateHearts(); updateEnemyHP(); updateGauge();
   show('screen-battle');
   fxInit(); fxResize(); fxClear();
-  startBGM(S.mode === 'train' ? 'd1' : st.bgm);
-  setTimeout(function(){ S.busy = false; nextQuestion(); }, 380);
+  startBGM(currentBattleBGM());
+  bt(function(){ S.busy = false; nextQuestion(); }, 380);
 }
 
+/* てきの HP：パグの こうげきりょくに あわせて 大きく する。
+   こうすると、そうびで つよく なっても、1つの ステージで だいたい 7〜11もん あそべる
+   （まえは そうびが そろうと 2〜3もんで おわって しまい、九九の れんしゅうに ならなかった）。
+   数字は「ふつうの 1かいの こうげき」が なんかい いるか。 */
+var HP_UNITS = {1:12, 2:12, 3:12, 4:12, 5:12, 6:12, 7:12, 8:12, 9:12,
+                10:16, 11:17, 12:19, 13:15, 14:16, 15:17, 16:18, 17:19};
+function enemyHPFor(st, mode, ps){
+  var A = ps.atk + 1;   /* ふつうの こうげきの へいきん */
+  var U = mode === 'train' ? 9 : (HP_UNITS[st.id] || 12);
+  return Math.round(A * U);
+}
+/* いまの バトルで ながす 曲（へんしん後は ボスの 曲、とっくんは 1の だんの 曲） */
+function currentBattleBGM(){
+  if(!S) return 'home';
+  if(S.mode === 'train') return 'd1';
+  if(S.form >= 2) return 'boss';
+  return S.stage.bgm;
+}
 /* きょうの ミッションを はじめる */
 function startDaily(slot){
   var st = stageById(todayDan());
@@ -3600,11 +3732,19 @@ function updateGauge(){
 }
 
 /* かいしんの いちげき に なる のこり時間の わりあい（たてを もつと ひろがる） */
+/* ミッションは かならず 10もん あそぶ。とちゅうで てきが たおれない ように、
+   のこりの もんだい 1つに つき 5 は HPを のこす（10もんめで 0 に なれる） */
+function dailyFloor(){
+  if(!S || S.mode !== 'daily' || !S.qLimit) return 0;
+  return Math.max(0, (S.qLimit - (S.qDone || 0)) * 5);
+}
 function critRatio(){ return Math.max(0.35, 0.6 - (S.stats.critBonus || 0)); }
 
 /* ---------- 1もん ---------- */
 function nextQuestion(){
   if(S.over) return;
+  /* まえの もんだいの タイマーや よみあげが のこらないように、かならず とめる */
+  stopQTimer(); clearStartWait(); speakStop();
   S.qSeq = (S.qSeq || 0) + 1;   /* もんだいの つうしばんごう */
   S.fact = nextFact();
   var a = S.fact[0], b = S.fact[1];
@@ -3621,34 +3761,40 @@ function nextQuestion(){
   /* もんだいを こえで よんでから 時間を はかりはじめる（よみあげ中は ずるくない） */
   speakQuestionThenStart();
 }
+function clearStartWait(){ if(S && S.startTid){ clearTimeout(S.startTid); S.startTid = null; } }
 function speakQuestionThenStart(){
   var seq = S.qSeq, started = false;
   var go = function(){
-    if(started || S.over || S.qSeq !== seq) return;   /* つぎの もんだいに なって いたら なにも しない */
-    started = true; startQTimer();
+    /* もう こたえた・やめる まどを ひらいている・つぎの もんだいに なった ときは、タイマーを うごかさない */
+    if(started || S.over || S.busy || S.paused || S.qSeq !== seq) return;
+    started = true; clearStartWait(); startQTimer();
   };
   if(!VOICE_ON){ go(); return; }
   var a = S.fact[0], b = S.fact[1];
   var rate = S.stage && S.stage.speed ? 1.3 : 1.12;
   var ok = speak(numJa(a) + ' かける ' + numJa(b), rate, go);
   if(!ok){ go(); return; }
-  setTimeout(go, 1800);   /* ほけん：1.8びょう たったら かならず はじめる */
+  S.startTid = setTimeout(go, 1800);   /* ほけん：1.8びょう たったら かならず はじめる */
 }
 /* こたえの となえかた を こえで よむ（まいかい） */
 function sayChantThen(a, b, done){
-  if(!VOICE_ON){ setTimeout(done, 120); return; }
+  var mine = S;
+  if(!VOICE_ON){ bt(done, 120); return; }
   var rate = S.stage && S.stage.speed ? 1.2 : 1.0;
   var fired = false;
-  var fin = function(){ if(fired) return; fired = true; done(); };
-  var ok = speak(chantOf(a, b), rate, function(){ setTimeout(fin, 240); });
-  if(!ok){ setTimeout(fin, 800); return; }
-  setTimeout(fin, 2400);  /* ほけん：音声が おわりを 教えて くれない ブラウザ用 */
+  /* やめて べつの バトルが はじまって いたら、まえの バトルの つづきは しない */
+  var fin = function(){ if(fired) return; fired = true; if(S !== mine || mine.quit) return; done(); };
+  var txt = chantOf(a, b);
+  var ok = speak(txt, rate, function(){ setTimeout(fin, 120); });
+  if(!ok){ setTimeout(fin, 500); return; }
+  setTimeout(fin, Math.min(2000, 600 + txt.length * 120));  /* ほけん：音声が おわりを 教えて くれない ブラウザ用 */
 }
 function startQTimer(){
   stopQTimer();
-  var t0 = Date.now(), base = S.remainMs;
+  var t0 = Date.now(), base = S.remainMs, seq = S.qSeq;
   qTimer = setInterval(function(){
-    if(S.busy || S.over) { t0 = Date.now() - (base - S.remainMs); return; }
+    if(S.qSeq !== seq){ stopQTimer(); return; }   /* 古い もんだいの タイマーは すぐ とめる */
+    if(S.busy || S.over || S.paused) { t0 = Date.now() - (base - S.remainMs); return; }
     S.remainMs = base - (Date.now() - t0);
     if(S.remainMs <= 0){ S.remainMs = 0; updateTimerUI(); stopQTimer(); onAnswer(null); return; }
     updateTimerUI();
@@ -3660,11 +3806,20 @@ function updateTimerUI(){
   var t = $('timer');
   t.className = 'timer' + (pct <= 25 ? ' danger' : pct <= 55 ? ' warn' : '');
   $('timer-fill').style.width = pct + '%';
-  $('timer-num').textContent = Math.max(0, Math.ceil(S.remainMs / 1000));
+  /* じかんが きまっている おまけランク（4.4びょう など）は 小すう 1けたで 見せる */
+  $('timer-num').textContent = (S.limitMs % 1000 !== 0)
+    ? Math.max(0, S.remainMs / 1000).toFixed(1)
+    : Math.max(0, Math.ceil(S.remainMs / 1000));
 }
 
+/* しきの「？」の ところ：にゅうりょく中の すうじや、こたえを 見せる */
+function setQm(text, cls){
+  var q = document.querySelector('#q-text .qm'); if(!q) return;
+  q.textContent = text; q.className = 'qm' + (cls ? ' ' + cls : '');
+}
 function renderAnswers(a, b){
   var area = $('answer-area');
+  $('screen-battle').classList.toggle('pad-mode', P().settings.mode === 'pad');
   if(P().settings.mode === 'pad'){
     S.input = '';
     area.innerHTML =
@@ -3688,12 +3843,13 @@ function renderAnswers(a, b){
         var ki = $('keyin');
         ki.className = 'keyin' + (S.input.length ? '' : ' empty');
         ki.textContent = S.input.length ? S.input : 'すうじを おして ね';
+        setQm(S.input.length ? S.input : '?', S.input.length ? 'typing' : '');
       };
     });
   } else {
     var n = S.choiceCount;
     var ch = makeChoices(a, b, n);
-    area.innerHTML = '<div class="answers ' + (n === 3 ? 'c3' : n >= 5 ? 'c6' : '') + '" id="answers">' +
+    area.innerHTML = '<div class="answers ' + (n === 3 ? 'c3' : n === 5 ? 'c5' : n >= 6 ? 'c6' : '') + '" id="answers">' +
       ch.map(function(v){ return '<button class="ans" data-v="' + v + '">' + v + '</button>'; }).join('') + '</div>';
     $$('#answers .ans').forEach(function(btn){
       btn.onclick = function(){
@@ -3706,10 +3862,10 @@ function renderAnswers(a, b){
 
 /* ---------- こたえた ---------- */
 function onAnswer(val, btn){
-  if(S.busy || S.over) return;
+  if(S.busy || S.over || S.paused) return;
   /* もんだいが 出た すぐあとの「うっかり ２どおし」を 止める（時間ぎれは のぞく） */
   if(val !== null && Date.now() < (S.lockUntil || 0)){ return; }
-  S.busy = true; S.qDone = (S.qDone || 0) + 1; stopQTimer(); speakStop();
+  S.busy = true; S.qDone = (S.qDone || 0) + 1; stopQTimer(); clearStartWait(); speakStop();
   var a = S.fact[0], b = S.fact[1], ans = a * b;
   var ok = (val === ans);
   var fast = S.remainMs > S.limitMs * critRatio();
@@ -3725,9 +3881,13 @@ function onAnswer(val, btn){
     S.gauge = Math.min(8, S.gauge + 1);
     SFX.correct();
     $('q-sub').textContent = chantOf(a, b);
-    /* せいかい：まず よろこぶ 顔を 見せてから こうげき */
+    setQm(ans, 'ok');
+    /* せいかい：まず よろこぶ 顔を 見せてから こうげき。
+       となえかたの よみあげは こうげきと 同時に はじめて、りょうほう おわったら つぎへ（テンポを よく する） */
     applyPose($('pug-actor'), 'joy');
-    setTimeout(function(){ doPugAttack(crit, function(){
+    var wait = 2, both = function(){ if(--wait === 0) afterTurn(true); };
+    sayChantThen(a, b, both);
+    bt(function(){ doPugAttack(crit, function(){
       /* かいふく */
       if(S.combo > 0 && S.combo % 5 === 0 && S.hp < S.maxHP){
         var h = Math.min(S.stats.healMul, S.maxHP - S.hp);
@@ -3736,14 +3896,13 @@ function onAnswer(val, btn){
         floatText('+' + h, 0.24, 0.42, 'heal');
         updateHearts();
         applyPose($('pug-actor'), 'heal');
-        setTimeout(function(){
+        bt(function(){
           var im = $('pug-actor').querySelector('img.hero-img');
           if(im && im.getAttribute('data-pose') === 'heal') applyPose($('pug-actor'), 'idle');
         }, 950);
       }
       updateGauge();
-      /* せいかいの あとも「さんざんが く」のように となえかたを よむ */
-      sayChantThen(a, b, function(){ afterTurn(true); });
+      both();
     }); }, 380);
   } else {
     if(btn) btn.classList.add('ng');
@@ -3757,15 +3916,14 @@ function onAnswer(val, btn){
     if(S.wrong.length < 30 && !S.wrong.some(function(w){ return w[0] === a && w[1] === b; })) S.wrong.push([a, b]);
     SFX.wrong();
     $('q-sub').textContent = 'こたえは ' + ans + '　「' + chantOf(a, b) + '」';
+    setQm(ans, 'ok');
     updateGauge();
-    /* まちがい：かなしい 顔を 見せてから てきの こうげき */
+    /* まちがい：かなしい 顔を 見せてから てきの こうげき。
+       こたえの となえかたは すぐ よみはじめ、こうげきと よみあげが りょうほう おわったら つぎへ */
     applyPose($('pug-actor'), 'sad');
-    setTimeout(function(){
-      doEnemyAttack(function(){
-        /* こたえの となえかたを よんでから つぎへ */
-        sayChantThen(a, b, function(){ afterTurn(false); });
-      });
-    }, 450);
+    var wait2 = 2, both2 = function(){ if(--wait2 === 0) afterTurn(false); };
+    sayChantThen(a, b, both2);
+    bt(function(){ doEnemyAttack(both2); }, 450);
   }
 }
 function afterTurn(wasOk){
@@ -3777,7 +3935,7 @@ function afterTurn(wasOk){
   /* つぎの もんだいが 出るまで busy の まま にして おく。
      こうすると、まえの もんだいの こたえボタンが のこって いる あいだに
      うっかり おしても、二重に こたえた ことに ならない。 */
-  setTimeout(function(){ if(!S.over) nextQuestion(); }, wasOk ? 240 : 160);
+  bt(function(){ if(!S.over) nextQuestion(); }, wasOk ? 240 : 160);
 }
 function recordWeak(a, b){
   var k = a + 'x' + b, w = P().weak;
@@ -3797,6 +3955,18 @@ function weakList(){
 
 /* ---------- こうげき の えんしゅつ ---------- */
 function arenaX(r){ return fxW * r; }
+/* ビームの はじまりは、ビームの 絵（beam-side）の たての まん中に あわせる。
+   絵は 入れものの 中で「ひだり下 ぞろえ・ぜんぶ 見える」大きさに なるので、その ばしょを 計算する */
+function shieldPoint(){
+  var img = document.querySelector('#pug-actor img.hero-img'), cv = $('fx');
+  if(!img || !cv) return [arenaX(0.35), arenaY(0.62)];
+  var b = img.getBoundingClientRect(), c = cv.getBoundingClientRect();
+  if(!b.width || !b.height) return [arenaX(0.35), arenaY(0.62)];
+  var r = 1024 / 683, w, h, left, top;
+  if(b.width / b.height > r){ h = b.height; w = h * r; left = b.left; top = b.top; }
+  else { w = b.width; h = w / r; left = b.left; top = b.bottom - h; }
+  return [left + w * 0.585 - c.left, top + h * 0.5 - c.top];
+}
 function arenaY(r){ return fxH * r; }
 function floatText(txt, rx, ry, cls){
   var a = $('arena');
@@ -3815,9 +3985,9 @@ function bubble(which, txt, ms){
 }
 function doPugAttack(crit, done){
   var pug = $('pug-actor'), en = $('enemy-actor');
-  applyPose(pug, 'charge');
+  applyPose(pug, crit ? 'jump' : 'charge');   /* かいしんの ときは とびかかる */
   bubble('p', line('attack'), 900);
-  setTimeout(function(){
+  bt(function(){
     applyPose(pug, 'attack');
     pug.classList.add('lunge-r');
     var level = equipLevel();
@@ -3825,7 +3995,8 @@ function doPugAttack(crit, done){
     if(level >= 9 && Math.random() < 0.4){
       applyPose(pug, 'beam');
       SFX.beam();
-      fxBeam(arenaX(0.34), arenaY(0.44), ex, ey, '#8ff0ff', 14);
+      var sp0 = shieldPoint();
+      fxBeam(sp0[0], sp0[1], ex, ey, '#8ff0ff', 14);
     } else {
       SFX.slash(crit);
       fxSlash(ex, ey, crit ? 130 : 92, -0.5, crit ? '#ffe98a' : '#ffffff');
@@ -3843,14 +4014,14 @@ function doPugAttack(crit, done){
       dmg = S.dailyDmg;
     }else{
       dmg = S.stats.atk + ((Math.random() * 3) | 0);
-      if(crit) dmg = Math.round(dmg * 2.1);
+      if(crit) dmg = Math.round(dmg * 1.3);   /* かいしん：1.3ばい（まえは 2.1ばいで、はやい子ほど すぐ おわって しまった） */
       if(S.form >= 2) dmg = Math.max(2, dmg - 1);
     }
-    S.enemyHP = Math.max(0, S.enemyHP - dmg);
+    S.enemyHP = Math.max(dailyFloor(), S.enemyHP - dmg);
     floatText('-' + dmg, 0.68, 0.3, crit ? 'crit' : '');
     updateEnemyHP();
 
-    setTimeout(function(){
+    bt(function(){
       pug.classList.remove('lunge-r');
       en.classList.remove('hitflash', 'knockback');
       $('arena').classList.remove('shake');
@@ -3870,10 +4041,10 @@ function doEnemyAttack(done){
   var pug = $('pug-actor'), en = $('enemy-actor');
   bubble('e', 'くらえっ！', 900);
   en.classList.add('lunge-l');
-  setTimeout(function(){
+  bt(function(){
     fxDarkBall(arenaX(0.68), arenaY(0.42), arenaX(0.3), arenaY(0.5));
   }, 180);
-  setTimeout(function(){
+  bt(function(){
     en.classList.remove('lunge-l');
     if(S.barrier > 0){
       S.barrier--;
@@ -3886,19 +4057,19 @@ function doEnemyAttack(done){
       SFX.hurt();
       /* まず いたい 顔、そのあと ダメージの ポーズ */
       applyPose(pug, 'hurtface');
-      setTimeout(function(){ if(S && !S.over) applyPose(pug, 'hurt'); }, 280);
+      bt(function(){ if(S && !S.over) applyPose(pug, 'hurt'); }, 280);
       pug.classList.add('hitflash');
       $('arena').classList.add('shake');
       floatText('-1', 0.22, 0.34);
       bubble('p', line('hurt'), 1000);
       updateHearts();
-      setTimeout(function(){
+      bt(function(){
         pug.classList.remove('hitflash');
         $('arena').classList.remove('shake');
         if(S.hp > 0) applyPose(pug, 'idle');
       }, 520);
     }
-    setTimeout(function(){ done && done(); }, 420);
+    bt(function(){ done && done(); }, 420);
   }, 520);
 }
 
@@ -3921,7 +4092,7 @@ function doCutin(done){
   $('ci-txt').textContent = S.form >= 3 ? 'しんの すがたを みせよう…！' : 'まだ おわらぬ…！ かくせい！';
   ci.classList.add('on');
   stopBGM();
-  setTimeout(function(){
+  bt(function(){
     ci.classList.remove('on');
     renderEnemy();
     $('enemy-actor').classList.add('pop-in');
@@ -3931,10 +4102,12 @@ function doCutin(done){
     $('arena').classList.add('shake');
     SFX.power();
     startBGM('boss');
-    setTimeout(function(){
+    bt(function(){
       $('enemy-actor').classList.remove('pop-in');
       $('arena').classList.remove('shake');
-      S.busy = false; done();
+      /* ここでは busy を とかない（とくのは つぎの もんだいが 出た とき だけ）。
+         とくと、のこっている まえの こたえボタンが おせて しまう */
+      done();
     }, 700);
   }, 1750);
 }
@@ -3944,10 +4117,10 @@ function doCutin(done){
    うつと ゲージも れんぞくも リセットされて、また 1から たましなおせる。
    なまえ・おと・見た目・つよさが だんかい ごとに かわる。 */
 var BEAMS = [null,
-  {name:'ほしぞらビーム',       label:'ほしぞら<br>ビーム',       mul:3, add:12},
-  {name:'りゅうせいビーム',     label:'りゅうせい<br>ビーム',     mul:4, add:20},
-  {name:'ぎんがビーム',         label:'ぎんが<br>ビーム',         mul:5, add:30},
-  {name:'スーパーぎんがビーム', label:'スーパー<br>ぎんがビーム', mul:6, add:44}
+  {name:'ほしぞらビーム',       label:'ほしぞら<br>ビーム',       mul:3},
+  {name:'りゅうせいビーム',     label:'りゅうせい<br>ビーム',     mul:4},
+  {name:'ぎんがビーム',         label:'ぎんが<br>ビーム',         mul:5},
+  {name:'スーパーぎんがビーム', label:'スーパー<br>ぎんがビーム', mul:6.5}
 ];
 function beamLevelOf(gauge){
   /* ふつうは 5れんぞくで Lv1。「ほしぞらの つえ」を もつと 4れんぞくで Lv1 に なる。 */
@@ -3959,11 +4132,11 @@ function beamLevelOf(gauge){
   return 0;
 }
 function useSpecial(){
-  if(!S || S.busy || S.over) return;
+  if(!S || S.busy || S.over || S.paused) return;
   var lv = beamLevelOf(S.gauge);
   if(lv < 1) return;
   var bm = BEAMS[lv];
-  S.busy = true; stopQTimer(); speakStop();
+  S.busy = true; stopQTimer(); clearStartWait(); speakStop();
   S.gauge = 0; S.combo = 0; S.used++;
   updateGauge();
   var pug = $('pug-actor');
@@ -3973,10 +4146,10 @@ function useSpecial(){
   if(lv >= 3) SFX.power(); else SFX.magic();
   fxStarRain(arenaX(0.72), arenaY(0.48));
   if(lv >= 3) setTimeout(function(){ fxStarRain(arenaX(0.72), arenaY(0.48)); }, 200);
-  setTimeout(function(){
+  bt(function(){
     applyPose(pug, 'beam');
     SFX.beamLv(lv);
-    var x0 = arenaX(0.33), y0 = arenaY(0.42), x1 = arenaX(0.74), y1 = arenaY(0.48);
+    var sp = shieldPoint(), x0 = sp[0], y0 = sp[1], x1 = arenaX(0.74), y1 = arenaY(0.48);
     if(lv === 1){
       fxBeam(x0, y0, x1, y1, '#c9b6ff', 26);
       fxFlash('#fff2ff', 0.8);
@@ -4003,17 +4176,18 @@ function useSpecial(){
     }
     $('arena').classList.add('shake');
     $('enemy-actor').classList.add('hitflash', 'knockback');
-    var dmg = S.stats.atk * bm.mul + bm.add;
-    S.enemyHP = Math.max(0, S.enemyHP - dmg);
+    /* ビームの つよさ：ふつうの こうげきの 3〜6.5かいぶん（パグが つよく なると いっしょに つよく なる） */
+    var dmg = Math.round((S.stats.atk + 1) * bm.mul + ((Math.random() * 3) | 0));
+    if(S.mode === 'daily') dmg = S.dailyDmg * 2;   /* ミッションは 10もん ぜんぶ あそぶので、ビームは ひかえめ */
+    S.enemyHP = Math.max(dailyFloor(), S.enemyHP - dmg);
     floatText('-' + dmg, 0.66, 0.26, 'crit');
     updateEnemyHP();
-    setTimeout(function(){
+    bt(function(){
       $('arena').classList.remove('shake');
       $('enemy-actor').classList.remove('hitflash', 'knockback');
       applyPose(pug, 'idle');
       checkTransform(function(){
         if(S.enemyHP <= 0){ win(); return; }
-        S.busy = false;
         nextQuestion();
       });
     }, 700);
@@ -4029,13 +4203,13 @@ function win(){
   fxSparks(arenaX(0.72), arenaY(0.5), 40, ['#fff','#ffd34a','#ff9d1c'], 8);
   fxFlash('#ffffff', 0.6);
   en.classList.add('fade-out');
-  setTimeout(function(){
+  bt(function(){
     applyPose(pug, 'victory');
     bubble('p', line('win'), 1600);
     SFX.win();
     stopBGM();
   }, 650);
-  setTimeout(function(){ finishBattle(true); }, 2000);
+  bt(function(){ finishBattle(true); }, 2000);
 }
 function lose(){
   if(S.over) return;
@@ -4043,10 +4217,11 @@ function lose(){
   applyPose($('pug-actor'), 'lose');
   SFX.lose(); stopBGM();
   bubble('p', 'もう いっかい…！', 1600);
-  setTimeout(function(){ finishBattle(false); }, 1500);
+  bt(function(){ finishBattle(false); }, 1500);
 }
 function calcScore(){
-  var s = S.correct * 100 + S.maxCombo * 60 + S.crits * 90 - S.miss * 50;
+  /* れんぞく ボーナス（さいだい れんぞく × 60）は、パワー グローブ（Lv8）で 2ばい */
+  var s = S.correct * 100 + S.maxCombo * 60 * (S.stats.comboMul || 1) + S.crits * 90 - S.miss * 50;
   s = Math.max(0, Math.round(s * S.stats.scoreMul));
   return s;
 }
@@ -4068,7 +4243,7 @@ function finishBattle(won){
   $('st-score').textContent = score;
 
   var daily = null;
-  if(won && S.mode === 'daily') daily = recordDaily(S.slot, score);
+  if(won && S.mode === 'daily') daily = recordDaily(S.slot, score, S.startedAt);
 
   var newEquip = null;
   if(won && S.mode === 'normal'){
@@ -4130,12 +4305,14 @@ function celebrateDaily(d){
 }
 
 /* ---------- ふりかえり（ドットで せつめい） ---------- */
+/* a × b は「a（1つ ぶんの 数）が b つ ぶん」（小2の さんすうと おなじ 考え方）。
+   だから a こ ずつの まとまりを b こ ならべる。 */
 function dotSets(a, b){
   var html = '<div class="dots">', i, j;
-  for(i = 0; i < a; i++){
-    html += '<div class="dotset"><span class="dg" style="grid-template-columns:repeat(' + Math.min(5, b) + ',1fr)">';
-    for(j = 0; j < b; j++) html += '<i class="' + (Math.floor(j / 5) % 2 ? 'alt' : '') + '"></i>';
-    html += '</span><b>' + (b * (i + 1)) + '</b></div>';
+  for(i = 0; i < b; i++){
+    html += '<div class="dotset"><span class="dg" style="grid-template-columns:repeat(' + Math.min(5, a) + ',1fr)">';
+    for(j = 0; j < a; j++) html += '<i class="' + (Math.floor(j / 5) % 2 ? 'alt' : '') + '"></i>';
+    html += '</span><b>' + (a * (i + 1)) + '</b></div>';
   }
   return html + '</div>';
 }
@@ -4148,18 +4325,18 @@ function renderReview(){
   box.innerHTML = S.wrong.map(function(f){
     var a = f[0], b = f[1], ans = a * b;
     var steps = [];
-    for(var i = 1; i <= a; i++) steps.push(b * i);
+    for(var i = 1; i <= b; i++) steps.push(a * i);
     return '<div class="miss">'
       + '<div class="mq">' + a + ' × ' + b + ' = <em>' + ans + '</em>'
       + ' <button class="btn sm" data-say="' + a + ',' + b + '">🔊 よむ</button></div>'
       + dotSets(a, b)
-      + '<div class="mex">' + b + 'が ' + a + 'つ ぶん だから → ' + steps.join(' → ') + '<br>'
+      + '<div class="mex">' + a + 'が ' + b + 'つ ぶん だから → ' + steps.join(' → ') + '<br>'
       + 'となえかた：「' + chantOf(a, b) + '」</div></div>';
   }).join('');
   $$('#review-list [data-say]').forEach(function(btn){
     btn.onclick = function(){
       var p = btn.getAttribute('data-say').split(',');
-      speak(chantOf(parseInt(p[0],10), parseInt(p[1],10)), 0.95);
+      speak(chantOf(parseInt(p[0],10), parseInt(p[1],10)), 0.95, null, true);
     };
   });
 }
@@ -4246,7 +4423,7 @@ function renderTable(){
       c.className = 'kk-cell' + (w[key] ? ' weak' : '');
       c.innerHTML = '<div class="f">' + kkDan + ' × ' + i + ' = <b>' + (kkDan*i) + '</b></div>'
                   + '<div class="c">' + chantOf(kkDan, i) + '</div>';
-      c.onclick = function(){ SFX.pop(); speak(chantOf(kkDan, i), 0.95); };
+      c.onclick = function(){ SFX.pop(); speak(chantOf(kkDan, i), 0.95, null, true); };
       list.appendChild(c);
     })(i);
   }
@@ -4267,7 +4444,7 @@ function renderZukan(){
     var c = document.createElement('button');
     c.className = 'zu-cell' + (seen ? '' : ' un');
     c.innerHTML = '<div class="za">' + enemySVG('zu' + st.mon, st.mon, 1) + '</div>'
-                + '<div class="zn">' + (seen ? MONSTERS[st.mon].name : 'まだ あってない') + '</div>';
+                + '<div class="zn">' + (seen ? MONSTERS[st.mon].name : '？？？') + '</div>';
     c.onclick = function(){
       SFX.tap();
       if(!seen){ toast('まだ であって いないよ！', 1800); return; }
@@ -4320,6 +4497,17 @@ function renderEquip(){
   sl.value = eqLvView;
   $('equip-lv').textContent = 'Lv ' + eqLvView;
   renderPug('equip-pug', eqLvView, eqPose, 'eq');
+  var tier = auraTier(eqLvView);
+  $('eq-aura-name').textContent = 'Lv ' + eqLvView + (tier ? '　' + AURA_NAME[tier] : '');
+  var shelf = $('eq-shelf'); shelf.innerHTML = '';
+  EQUIP.forEach(function(e){
+    if(e.n > eqLvView) return;
+    var it = document.createElement('div');
+    it.className = 'it' + (e.n === eqLvView ? ' new' : '');
+    it.title = e.name;
+    it.innerHTML = equipIconSVG(e.id);
+    shelf.appendChild(it);
+  });
   var pr = $('pose-row'); pr.innerHTML = '';
   PUG_POSES.forEach(function(p){
     var b = document.createElement('button');
@@ -4329,7 +4517,7 @@ function renderEquip(){
     pr.appendChild(b);
   });
   var next = EQUIP[own];
-  $('equip-hint').innerHTML = 'いま もっている そうびは <b>Lv ' + own + '</b>。スライダーを うごかすと、これから もらえる すがたも 見られるよ。'
+  $('equip-hint').innerHTML = 'いま もっている そうびは <b>Lv ' + own + '</b>。スライダーを うごかすと、その レベルの オーラと そうびが みられるよ（Lv4・7・10・12で オーラが かわる）。'
     + (next ? '<br>つぎの そうび：<b>' + next.name + '</b>（ステージを もう 1つ クリア しよう）' : '<br>🎉 ぜんぶ そろった！');
   $('equip-count').textContent = own + ' / 12';
   var ul = $('eq-list'); ul.innerHTML = '';
@@ -4362,7 +4550,8 @@ function applyTheme(){
 function applyLayout(){
   var v = (P().settings && P().settings.layout) || 'auto';
   var land;
-  if(v === 'land') land = true;
+  /* 「よこ」でも、はばが せまい（560より 小さい）ときは よこレイアウトに しない（画面が こわれる ため） */
+  if(v === 'land') land = window.innerWidth >= 560;
   else if(v === 'port') land = false;
   else {
     /* じどう：よこに ながい 画面なら よこレイアウト */
@@ -4400,7 +4589,7 @@ function applySoundSettings(){
   SFX_ON = s.sound === 'on';
   BGM_ON = s.bgm === 'on';
   VOICE_ON = s.voice === 'on';
-  $('btn-sound').textContent = SFX_ON ? '🔊' : '🔇';
+  $('btn-sound').textContent = (SFX_ON || BGM_ON) ? '🔊' : '🔇';
   $('btn-voice').textContent = VOICE_ON ? '🗣️' : '🤐';
   if(!BGM_ON) stopBGM();
 }
@@ -4447,12 +4636,20 @@ function boot(){
 
   /* --- バトル --- */
   $('btn-special').onclick = function(){ SFX.tap(); useSpecial(); };
+  /* バトルの 🔊：おとを ぜんぶ けす／もとに もどす。
+     もどす ときは、けす 前の せってい（こうかおん・きょく）に もどす（BGMを かってに オンに しない） */
   $('btn-sound').onclick = function(){
-    save.settings.sound = SFX_ON ? 'off' : 'on';
-    save.settings.bgm = save.settings.sound;
-    if(TEST_MODE && testSave){ testSave.settings.sound = save.settings.sound; testSave.settings.bgm = save.settings.bgm; }
+    var st = save.settings, anyOn = (st.sound === 'on' || st.bgm === 'on');
+    if(anyOn){ st.muteMemo = st.sound + ',' + st.bgm; st.sound = 'off'; st.bgm = 'off'; }
+    else{
+      var m = (st.muteMemo || 'on,on').split(',');
+      st.sound = m[0]; st.bgm = m[1];
+      if(st.sound === 'off' && st.bgm === 'off'){ st.sound = 'on'; st.bgm = 'on'; }
+      delete st.muteMemo;
+    }
+    if(TEST_MODE && testSave){ testSave.settings.sound = st.sound; testSave.settings.bgm = st.bgm; testSave.settings.muteMemo = st.muteMemo; if(!st.muteMemo) delete testSave.settings.muteMemo; }
     writeSettingsOnly(); applySoundSettings(); renderSettings();
-    if(BGM_ON && S && !S.over) startBGM(S.stage.bgm); else stopBGM();
+    if(BGM_ON && S && !S.over) startBGM(currentBattleBGM()); else if(!BGM_ON) stopBGM();
   };
   $('btn-voice').onclick = function(){
     save.settings.voice = VOICE_ON ? 'off' : 'on';
@@ -4461,14 +4658,23 @@ function boot(){
   };
   $('btn-replay-voice').onclick = function(){
     if(!S || !S.fact) return;
-    SFX.tap(); speak(numJa(S.fact[0]) + ' かける ' + numJa(S.fact[1]), 1.0);
+    SFX.tap(); speak(numJa(S.fact[0]) + ' かける ' + numJa(S.fact[1]), 1.0, null, true);
   };
   $('btn-quit').onclick = function(){
     SFX.tap();
+    /* まどを 読んでいる あいだは バトルを とめる（時間も よみあげも すすまない） */
+    if(S && !S.over){ S.paused = true; clearStartWait(); speakStop(); }
     ask('バトルを やめる？', 'いま あそんでいる バトルを やめて ホームに もどるよ。とちゅうの せいせきは きえます。', function(){
       if(S){ S.over = true; S.quit = true; }  /* 予約ずみの えんしゅつを むこうに する */
-      stopQTimer(); speakStop(); fxClear(); stopBGM();
+      stopQTimer(); clearStartWait(); speakStop(); fxClear(); stopBGM();
+      $('cutin').classList.remove('on');
       renderHome(); show('screen-home'); startBGM('home');
+    }, function(){
+      /* 「いいえ」：とめた ところから つづける */
+      if(S && !S.over){
+        S.paused = false;
+        if(!S.busy && !qTimer) startQTimer();
+      }
     });
   };
 
@@ -4497,7 +4703,10 @@ function boot(){
   bindSeg('seg-voice', 'voice', function(){ applySoundSettings(); speakStop(); });
   bindSeg('seg-theme', 'theme', function(){ applyTheme(); });
   bindSeg('seg-time', 'time');
-  bindSeg('seg-layout', 'layout', function(){ applyLayout(); });
+  bindSeg('seg-layout', 'layout', function(v){
+    applyLayout();
+    if(v === 'land' && window.innerWidth < 560) toast('いまの がめんは せまいので、スマホを よこに むけると よこ がめんに なるよ', 3200);
+  });
   bindSeg('seg-test', '_test', function(v){
     setTestMode(v === 'on');
     applySoundSettings();
@@ -4519,7 +4728,8 @@ function boot(){
 
   /* --- キーボードでも あそべる --- */
   document.addEventListener('keydown', function(e){
-    if(!$('screen-battle').classList.contains('active') || !S || S.busy || S.over) return;
+    if(!$('screen-battle').classList.contains('active') || !S || S.busy || S.over || S.paused) return;
+    if($('modal-ask').classList.contains('on')) return;
     if(P().settings.mode === 'pad'){
       if(/^[0-9]$/.test(e.key)){ var b = document.querySelector('#keypad [data-k="' + e.key + '"]'); if(b) b.click(); }
       else if(e.key === 'Backspace'){ var d = document.querySelector('#keypad [data-k="del"]'); if(d) d.click(); }
@@ -4539,7 +4749,7 @@ function boot(){
 
   document.addEventListener('visibilitychange', function(){
     if(document.hidden){ stopBGM(); speakStop(); }
-    else if(BGM_ON){ startBGM($('screen-battle').classList.contains('active') && S && !S.over ? S.stage.bgm : 'home'); }
+    else if(BGM_ON){ startBGM($('screen-battle').classList.contains('active') && S && !S.over ? currentBattleBGM() : 'home'); }
   });
 }
 /* 外から ようすを 見られるように（テスト用） */

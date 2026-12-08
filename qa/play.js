@@ -15,9 +15,14 @@ const [,,NAME='sumaho',W='390',H='844',MODE='full',OUTDIR='out']=process.argv;
 const URL=process.env.GAME_URL||require('url').pathToFileURL(require('path').resolve(__dirname,'..','index.html')).href;
 const OUT=OUTDIR+'/'+NAME+'/'; fs.mkdirSync(OUT,{recursive:true});
 const log=[]; const issues=new Map(); const errs=[]; const stats=[];
-const say=s=>{log.push(s);console.log(s);};
+let lastMove=Date.now();
+const say=s=>{log.push(s);console.log(s);lastMove=Date.now();};
+// 見はり番：5ふん なにも すすまなければ（ブラウザが 固まった など）、それまでの きろくを のこして おわる
+setInterval(()=>{ if(Date.now()-lastMove>300000){ say('⚠ 5ふん すすまないので テストを 止めた（ブラウザが 固まった おそれ）'); try{flush(false);}catch(e){} process.exit(3);} },10000).unref();
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-let shotN=0; const shot=async(p,label)=>{shotN++;const f=OUT+String(shotN).padStart(3,'0')+'_'+label+'.png';await p.screenshot({path:f});return f;};
+// とちゅうで 止まっても それまでの きろくが のこるように、バトルの たびに report.json を 書く
+const flush=done=>fs.writeFileSync(OUT+'report.json',JSON.stringify({name:NAME,size:W+'x'+H,finished:done,issues:[...issues].map(([k,w])=>({what:k,where:w})),errors:errs,stats,log},null,1));
+let shotN=0; const shot=async(p,label)=>{shotN++;const f=OUT+String(shotN).padStart(3,'0')+'_'+label+'.png';await p.screenshot({path:f});lastMove=Date.now();return f;};
 // まちがい役：だいたい 10もんに 1もん まちがえる（決まった 順番で、毎回 同じ 結果に なるように）
 let rng=12345; const rand=()=>{rng=(rng*1103515245+12345)&0x7fffffff;return rng/0x7fffffff;};
 
@@ -55,7 +60,15 @@ async function audit(p,where){
 }
 
 // ---------- タップ ----------
-async function tap(p,sel,soft){ const l=p.locator(sel).first(); try{ if(!soft) await l.scrollIntoViewIfNeeded({timeout:5000}); await l.tap({timeout:soft?1500:8000,force:!!soft}); return true; }catch(e){ if(soft) return false; throw e; } }
+// テストの道具の つごう：Windows（ウィンドウズ）の ブラウザでは、タップが きいて 画面が かわったのに
+// 「おわった」の 知らせが おくれて タイムアウトする ことが ある。そのときは ボタンが 消えたか（＝タップが きいたか）を 見る。
+// メモリの 少ない パソコンでは「うごきが 止まるのを まつ」が おわらない ことが ある。2かいめは まうえから そのまま タップする。
+async function tap(p,sel,soft){ const l=p.locator(sel).first();
+  for(let k=0;k<2;k++){
+    try{ if(!soft&&k===0) await l.scrollIntoViewIfNeeded({timeout:5000}); await l.tap({timeout:soft?1500:15000,force:!!soft||k===1}); return true; }
+    catch(e){ if(soft) return false;
+      if(!(await l.isVisible().catch(()=>false))){ say('  （テスト道具：タップの 知らせが おくれたが、画面は すすんでいた）'); return true; }
+      if(k===1) throw e; say('  （テスト道具：'+sel+' の タップを やりなおす）'); await sleep(800); } } }
 async function active(p){ return p.evaluate(()=>{const s=document.querySelector('.screen.active');return s?s.id:'';}); }
 async function modalOn(p){ return p.evaluate(()=>{const m=document.querySelector('.modal.on');return m?m.id:'';}); }
 async function closeModals(p,where){
@@ -105,6 +118,7 @@ async function playBattle(p,label,errRate){
   const sec=Math.round((Date.now()-t0)/1000);
   stats.push({label,q,miss,beams,sec,...res});
   say(`  ${label}: ${res.big}　こたえた ${q}もん（せいかい ${res.ok}・まちがい ${res.miss}）ビーム ${beams}かい　${sec}びょう`);
+  flush(false);
   await closeModals(p,label+' けっか後');
   return res;
 }
@@ -183,8 +197,7 @@ async function home(p){
   await shot(p,'home_comeback_after');
 
   // まとめ
-  const rep={name:NAME,size:W+'x'+H,issues:[...issues].map(([k,w])=>({what:k,where:w})),errors:errs,stats,log};
-  fs.writeFileSync(OUT+'report.json',JSON.stringify(rep,null,1));
+  flush(true);
   say(`\n--- 見つかった もんだい ${issues.size}こ ／ エラー ${errs.length}こ ---`);
   for(const [k,w] of issues) say('・'+k+'　（'+w+'）');
   for(const e of errs.slice(0,20)) say('✖ '+e);
