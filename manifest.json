@@ -1,0 +1,16 @@
+{
+  "name": "パグと九九バトル DX",
+  "short_name": "九九バトル",
+  "description": "ゆうしゃパグと いっしょに 九九を おぼえる バトルゲーム",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#cfe6ff",
+  "theme_color": "#f0ad21",
+  "lang": "ja",
+  "icons": [
+    { "src": "assets/icon/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
