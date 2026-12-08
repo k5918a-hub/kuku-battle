@@ -2865,8 +2865,11 @@ function writeSettingsOnly(){
 function makeTestSave(){
   var t = defaultSave();
   t.settings = save.settings;
-  t.daily = save.daily; t.streak = save.streak; t.lastDay = save.lastDay;
-  t.srs = save.srs; t.got = save.got; t.days = save.days;
+  /* きょうの きろくは「コピー」を わたす。
+     そのまま わたすと、テスト中の プレイが ほんものの きろくを かきかえて しまう。 */
+  var copy = function(o){ try{ return JSON.parse(JSON.stringify(o || {})); }catch(e){ return {}; } };
+  t.daily = copy(save.daily); t.srs = copy(save.srs); t.got = copy(save.got);
+  t.streak = save.streak; t.lastDay = save.lastDay; t.days = save.days;
   t.bestStreak = save.bestStreak; t.totalQ = save.totalQ;
   for(var i = 0; i < STAGES.length; i++) t.clears.push(STAGES[i].id);
   for(var k in MONSTERS) t.zukan[k] = 3;
