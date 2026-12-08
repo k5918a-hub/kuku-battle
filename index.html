@@ -156,11 +156,17 @@ html[data-theme="dark"] .stage-btn.god{background:linear-gradient(135deg,#4a3c18
 .arena .ground{position:absolute;left:0;right:0;bottom:0;height:30%}
 .arena .deco{position:absolute;inset:0;pointer-events:none;opacity:.8}
 .fx-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
-.actor{position:absolute;bottom:2%;transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
+.actor{position:absolute;bottom:2%;height:82%;transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
 .actor svg{width:100%;height:100%;display:block;overflow:visible}
-#pug-actor{left:-3%;width:60%;z-index:4}
-#enemy-actor{right:-1%;width:55%;z-index:3}
-#enemy-actor.boss{width:63%;right:-3%}
+/* キャラの 絵は かならず 入れ物の 中に おさまるように する。
+   object-fit:contain ＝ 絵ぜんたいが 見えるように ちいさく あわせる。
+   object-position ＝ 足もとを 下に、そとがわに そろえる。 */
+.actor img{width:100%;height:100%;object-fit:contain;display:block}
+#pug-actor{left:0;width:60%;z-index:4}
+#pug-actor img{object-position:0% 100%}
+#enemy-actor{right:0;width:55%;z-index:3}
+#enemy-actor img{object-position:100% 100%}
+#enemy-actor.boss{width:63%;right:0}
 .enemy-tag{
   position:absolute;top:6px;right:8px;z-index:7;min-width:150px;max-width:62%;
   background:var(--win-bg);color:var(--win-ink);border:2.5px solid var(--win-edge);
