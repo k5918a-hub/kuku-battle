@@ -80,6 +80,9 @@ button{font-family:inherit;font-weight:800;cursor:pointer;border:none;color:inhe
 .btn.red{background:linear-gradient(180deg,#f58a86,var(--red));border-color:var(--red-d);color:#3d0806}
 .btn.ghost{background:transparent;border-style:dashed}
 .btn.sm{min-height:44px;padding:6px 12px;font-size:13px;border-width:2.5px;border-radius:11px}
+/* 🔊・🗣️ の 絵を 大きく。くらい色の 画面では ボタンを あかるい 色に して、むらさきの 🗣️ も 見える ように する */
+#btn-sound,#btn-voice{font-size:20px;line-height:1}
+html[data-theme="dark"] #btn-voice,html[data-theme="dark"] #btn-sound{background:linear-gradient(180deg,#f4f7fd,#d9e2f1);border-color:#8fa6c8;color:#1d2a44}
 .btn[disabled]{opacity:.45;pointer-events:none}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row.center{justify-content:center}
@@ -137,7 +140,7 @@ html[data-theme="dark"] .hero-stage{background:linear-gradient(180deg,#1d3557 0%
 .stage-btn.cleared{background:linear-gradient(180deg,#fff6d8,#ffe8a8);border-color:var(--gold-d)}
 html[data-theme="dark"] .stage-btn.cleared{background:linear-gradient(180deg,#4a3f1f,#3a3118)}
 .stage-btn.locked{filter:grayscale(1);opacity:.55}
-.stage-btn.locked::after{content:"🔒";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px}
+.stage-btn.locked::after{content:"🔒";position:absolute;top:4px;right:5px;font-size:17px;line-height:1}
 .stage-btn.rank{border-width:3px}
 .stage-btn.rank .sname{font-size:12px}
 .stage-btn.rank .sinfo{font-size:11px}
@@ -246,7 +249,8 @@ html[data-theme="dark"] .stage-btn.god{background:linear-gradient(135deg,#4a3c18
 .q-text .qm.ng{animation:none;color:#ffb0aa}
 .q-text .qm .qx{color:#ff9d96;font-size:.62em;margin-right:.18em;text-decoration-thickness:3px;vertical-align:middle}
 /* にゅうりょくで まちがえた とき：じぶんの 数（あかい ✕）と、「？」に 入る ただしい 数（きいろ） */
-.q-text .qm.fix{animation:none;color:var(--gold-l)}
+.q-text .qm.fix{animation:none;color:var(--gold-l);white-space:nowrap}
+html.land .q-text .qm.fix{font-size:.84em}
 @keyframes blinkq{0%,60%{opacity:1}61%,100%{opacity:.35}}
 .q-sub{font-size:12px;opacity:.78;margin-top:1px}
 .q-speak{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.5);font-size:19px;display:flex;align-items:center;justify-content:center;color:inherit;padding:0}
@@ -380,6 +384,8 @@ html[data-theme="dark"] .dotset{background:rgba(255,255,255,.07)}
 .kk-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
 .kk-tab{white-space:nowrap;padding:0 2px;min-height:44px;border-radius:11px;border:2.5px solid var(--panel-edge);background:var(--panel2);font-size:15px;box-shadow:var(--shadow)}
 .kk-tab.on{background:linear-gradient(180deg,var(--gold-l),var(--gold));border-color:var(--gold-d);color:#4a2f06}
+.kk-tab{position:relative}
+.kk-tab.has-weak::after{content:"";position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:#e4453f;box-shadow:0 0 0 2px #fff}
 .kk-list{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .kk-cell{background:var(--panel2);border:2.5px solid var(--panel-edge);border-radius:12px;padding:7px 4px;text-align:center}
 .kk-cell .f{font-size:15px}
@@ -439,8 +445,8 @@ html[data-theme="dark"] .equip-stage{background:linear-gradient(180deg,#1c3350 0
 .slider-row{display:flex;align-items:center;gap:9px;margin-top:9px}
 .slider-row input[type=range]{flex:1;accent-color:var(--gold);height:30px}
 .slider-row .lv{min-width:66px;text-align:center;font-size:13px;background:var(--panel2);border:2.5px solid var(--panel-edge);border-radius:10px;padding:4px}
-.pose-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
-.pose-row .btn{min-height:44px;font-size:clamp(11px,3.1vw,12.5px);padding:4px 2px;border-radius:11px;white-space:nowrap}
+.pose-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px;margin-top:8px}
+.pose-row .btn{min-width:0;min-height:44px;font-size:clamp(11px,3.1vw,12.5px);padding:4px 2px;border-radius:11px;white-space:nowrap}
 .pose-row .btn.on{background:linear-gradient(180deg,var(--gold-l),var(--gold));border-color:var(--gold-d);color:#4a2f06}
 .eq-list{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
 .eq-item{display:flex;gap:8px;align-items:center;background:var(--panel2);border:2.5px solid var(--panel-edge);border-radius:13px;padding:7px}
@@ -477,6 +483,8 @@ html[data-theme="dark"] .danger-note{background:#4a3a18;color:#ffdf9a}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
 .result-msgs{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 auto 8px;max-width:520px;padding:0 6px}
 .result-msgs:empty{display:none}
+html:not(.land) #screen-result .hero-stage{transition:max-width .3s ease}
+html:not(.land) #screen-result .result-msgs:not(:empty) ~ .result-main .hero-stage{max-width:clamp(170px,calc(100vh - 590px),250px) !important;max-width:clamp(170px,calc(100dvh - 590px),250px) !important}
 .rmsg{background:var(--win-bg);color:#fff;border:2.5px solid var(--win-edge);border-radius:13px;padding:7px 13px;font-size:13.5px;line-height:1.45;
   text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.25);animation:rmsgIn .35s ease}
 @keyframes rmsgIn{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
@@ -591,8 +599,9 @@ html.land .home-main{display:flex;gap:14px;align-items:flex-start}
 html.land .hm-left{flex:0 0 33%;max-width:400px;min-width:0}
 html.land .hm-right{flex:1 1 auto;min-width:0}
 html.land .hero-stage{max-width:100%;margin:2px 0 0}
-html.land .hm-menu .btn{flex:1 1 44%}
-html.land .stage-grid{grid-template-columns:repeat(5,1fr)}
+html.land .hm-menu .btn{flex:1 1 44%;white-space:nowrap;padding-left:4px;padding-right:4px;font-size:clamp(12.5px,1.55vw,16px)}
+html.land .stage-grid{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+html.land .stage-btn{min-width:0}
 
 /* ---- バトル ---- */
 html.land .battle-main{display:contents}
@@ -706,6 +715,16 @@ html.land .zu-big .za{width:min(40vw,300px)}
   html:not(.land) #screen-battle .special-row{margin-top:8px}
   html:not(.land) #screen-battle .combo-box{padding:4px 9px}
   html:not(.land) #screen-battle .btn-special{min-height:48px}
+}
+
+/* たて画面の「すうじを うつ」モード：テンキーの すきまを すこし つめて、1画面に ぴったり おさめる
+   （390×760 で 13px、390×844 で 1px、360×640 で 15px、たてに うごいて いた） */
+@media (orientation:portrait) and (min-height:741px) and (max-height:880px){
+  html:not(.land) #screen-battle.pad-mode .keypad{margin-top:6px;gap:6px}
+  html:not(.land) #screen-battle.pad-mode .keypad .k{min-height:51px}
+}
+@media (orientation:portrait) and (max-height:740px){
+  html:not(.land) #screen-battle.pad-mode .arena{height:clamp(140px,calc(100vh - 490px),215px);height:clamp(140px,calc(100dvh - 490px),215px)}
 }
 
 /* ===== きょうの ミッション（あさ・よる） ===== */
@@ -969,7 +988,7 @@ html.land .today-btns{grid-template-columns:1fr 1fr}
     <div class="slider-row">
       <span style="font-size:12px">0</span>
       <input type="range" id="equip-slider" min="0" max="12" step="1" value="0" aria-label="そうびの だんかい" />
-      <span class="lv" id="equip-lv">Lv 0</span>
+      <span class="lv" id="equip-lv">レベル 0</span>
     </div>
     <div class="pose-row" id="pose-row"></div>
     <p class="hint" id="equip-hint"></p>
@@ -1028,7 +1047,7 @@ html.land .today-btns{grid-template-columns:1fr 1fr}
            <div class="d">ぜんぶの ステージと そうびを すぐ ためせる モード。<b>ふだんの セーブデータは こわれません</b>（べつの ばしょで うごきます）。オフに すれば もとの データに もどります。</div></div>
       <div class="seg" id="seg-test"><button data-v="off">オフ</button><button data-v="on">オン</button></div>
     </div>
-    <div class="danger-note">テストモードの あいだは、がめんの いちばん うえに あかい しるしが でます。この モードの あいだの せいせきは ほぞん されません。</div>
+    <div class="danger-note">テストモードの あいだは、がめんの ひだり したに あかい しるし「🧪 テストモード」が でます。この モードの あいだの せいせきは ほぞん されません。</div>
     <div class="row" style="margin-top:10px">
       <button class="btn sm red" id="btn-reset">🗑️ さいしょから やりなおす</button>
     </div>
@@ -1294,9 +1313,9 @@ var EQUIP = [
   {n:7, id:'sword',   name:'ほのおの けん',       effect:'こうげきりょく ＋3',             note:'ほのおが もえる けん。'},
   {n:8, id:'glove',   name:'パワー グローブ',     effect:'スコアの れんぞく ボーナス 2ばい',   note:'うでの ちからが ぐんと あがる。'},
   {n:9, id:'gun',     name:'レーザーガン',        effect:'えらぶ こたえが 1つ へる／こうげき ＋1',        note:'せなかの ほうだい。まよいが へる。'},
-  {n:10,id:'crown',   name:'おうさまの かんむり', effect:'スコア 1.5ばい',             note:'ぼうしの かわりに かがやく。'},
+  {n:10,id:'crown',   name:'おうさまの かんむり', effect:'スコアが ぐんと ふえる（1.5ばい）',             note:'ぼうしの かわりに かがやく。'},
   {n:11,id:'wand',    name:'ほしぞらの つえ',     effect:'ビームが 1つ はやく たまる',  note:'せなかの つえ。ほしの ちから。'},
-  {n:12,id:'excalibur',name:'でんせつの おうごんせいけん',effect:'こうげきりょく ＋6／かみがみの オーラ', note:'ぜんぶ クリアした ものだけが もてる。'}
+  {n:12,id:'excalibur',name:'でんせつの おうごんせいけん',effect:'こうげきりょく ＋6／おうごんの オーラ', note:'ぜんぶ クリアした ものだけが もてる。'}
 ];
 
 function equipDefs(u){
@@ -2866,11 +2885,11 @@ var STAGES = [
   {id:11, dan:10, name:'ようせいランク',  mon:'fairy', hp:185, forms:2, bgm:'fairy', note:'じかんが みじかい', scene:'sky',  boss:true, need:10, timeAdj:-2},
   {id:12, dan:11, name:'かみさまランク',  mon:'god',   hp:210, forms:3, bgm:'god',   note:'6つから えらぶ',   scene:'heaven', boss:true, need:11, timeAdj:-3, choices:6},
   /* ===== ここから おまけの 5ランク（ちょう高速・6たく・ライフ3こ） ===== */
-  {id:13, dan:12, name:'いなずまランク', mon:'phoenix',  hp:270, forms:2, bgm:'thunder',  note:'5.5びょう／6たく', scene:'storm', boss:true, need:12, speed:true, fixedTime:5.5, fixedHP:3, choices:6},
-  {id:14, dan:13, name:'こおりランク',   mon:'icequeen', hp:300, forms:2, bgm:'ice',      note:'5.2びょう／6たく', scene:'ice',   boss:true, need:13, speed:true, fixedTime:5.2, fixedHP:3, choices:6},
-  {id:15, dan:14, name:'あんこくランク', mon:'knight',   hp:330, forms:2, bgm:'dark',     note:'5.0びょう／6たく', scene:'abyss', boss:true, need:14, speed:true, fixedTime:5.0, fixedHP:3, choices:6},
-  {id:16, dan:15, name:'ぎんがランク',   mon:'galaxy',   hp:360, forms:3, bgm:'galaxy',   note:'4.7びょう／6たく', scene:'space', boss:true, need:15, speed:true, fixedTime:4.7, fixedHP:3, choices:6},
-  {id:17, dan:16, name:'むげんランク',   mon:'infinity', hp:400, forms:3, bgm:'infinity', note:'さいきょう 4.4びょう', scene:'void', boss:true, need:16, speed:true, fixedTime:4.4, fixedHP:3, choices:6}
+  {id:13, dan:12, name:'いなずまランク', mon:'phoenix',  hp:270, forms:2, bgm:'thunder',  note:'はやさ ⚡／6たく', scene:'storm', boss:true, need:12, speed:true, fixedTime:5.5, fixedHP:3, choices:6},
+  {id:14, dan:13, name:'こおりランク',   mon:'icequeen', hp:300, forms:2, bgm:'ice',      note:'はやさ ⚡⚡／6たく', scene:'ice',   boss:true, need:13, speed:true, fixedTime:5.2, fixedHP:3, choices:6},
+  {id:15, dan:14, name:'あんこくランク', mon:'knight',   hp:330, forms:2, bgm:'dark',     note:'はやさ ⚡⚡⚡／6たく', scene:'abyss', boss:true, need:14, speed:true, fixedTime:5.0, fixedHP:3, choices:6},
+  {id:16, dan:15, name:'ぎんがランク',   mon:'galaxy',   hp:360, forms:3, bgm:'galaxy',   note:'はやさ ⚡⚡⚡⚡／6たく', scene:'space', boss:true, need:15, speed:true, fixedTime:4.7, fixedHP:3, choices:6},
+  {id:17, dan:16, name:'むげんランク',   mon:'infinity', hp:400, forms:3, bgm:'infinity', note:'さいきょう ⚡⚡⚡⚡⚡', scene:'void', boss:true, need:16, speed:true, fixedTime:4.4, fixedHP:3, choices:6}
 ];
 function stageById(id){ for(var i=0;i<STAGES.length;i++){ if(STAGES[i].id===id) return STAGES[i]; } return STAGES[0]; }
 
@@ -3428,7 +3447,20 @@ function shuffle(a){ var r = a.slice(), i, j, t;
 /* ---------- がめん きりかえ ---------- */
 var SCREENS = ['screen-home','screen-battle','screen-result','screen-table','screen-zukan','screen-equip','screen-settings'];
 var lastScreen = 'screen-home';
+/* けっか画面の おいわい（そうびゲットの まど・れんぞく・メダル など）の タイマー。
+   けっか画面を はなれたら ぜんぶ とりけす（前は ホームや つぎの バトルの 上に 出て いた） */
+var resTimers = [], resultShownAt = 0;
+function resLater(fn, ms){
+  resTimers.push(setTimeout(function(){
+    if($('screen-result').classList.contains('active')) fn();
+  }, ms));
+}
+function clearResTimers(){ resTimers.forEach(clearTimeout); resTimers = []; }
+/* けっか画面が 出て すぐ（0.7びょう）は 下の ボタンを うけつけない
+   （バトルの さいごの タップが のこって、そうびゲットの まどを 見ずに はなれて しまわない ように） */
+function resultTooSoon(){ return Date.now() - resultShownAt < 700; }
 function show(id){
+  if(id !== 'screen-result') clearResTimers();
   for(var i = 0; i < SCREENS.length; i++){
     var e = $(SCREENS[i]); if(e) e.classList.toggle('active', SCREENS[i] === id);
   }
@@ -3450,8 +3482,10 @@ function toast(msg, ms){
   if(toastTimer) clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ t.classList.remove('show'); }, ms || 2000);
 }
-function ask(title, text, onYes, onNo, yesLabel, noLabel){
+function ask(title, text, onYes, onNo, yesLabel, noLabel, yesColor){
   $('ask-title').textContent = title; $('ask-text').textContent = text;
+  /* 「はい」の 色：やめる・けす は あか、つづける は みどり */
+  $('ask-yes').className = 'btn ' + (yesColor || 'red');
   $('ask-yes').textContent = yesLabel || 'はい';
   $('ask-no').textContent = noLabel || 'いいえ';
   var m = $('modal-ask'); m.classList.add('on');
@@ -3527,12 +3561,15 @@ function renderToday(){
   var dan = todayDan(), nw = dueFacts(99).length, msg;
   if(d.am && d.pm) msg = '💮 きょうは あさも よるも できたね！ はなまる！ また あした あおう。';
   else if(slot === 'am') msg = d.am ? '☀️ あさは おわったよ。よるに もう いっかい あおうね。'
-                                    : greetNow() + ' きょうは ' + dan + 'の だんだよ。まずは あさ チャレンジ！';
-  else msg = d.pm ? '🌙 よるも おわったよ。よく がんばったね！'
+                                    : greetNow() + ' きょうは ' + dan + 'の だんだよ。まずは あさ チャレンジ！'
+                                      + ((!P().clears.length && !P().days) ? '（はじめて なら、したの「1の だん」から あそんでも いいよ）' : '');
+  else msg = d.pm ? '🌙 よる チャレンジ おわり！ よく がんばったね！ また あした あおう。'
                   : greetNow() + ' よる チャレンジで にがてを やっつけよう。'
-                    + (nw ? '（いま にがては ' + nw + 'もん）' : '');
+                    + (nw ? '（いま にがては ' + nw + 'もん）' : '')
+                    + ((!P().clears.length && !P().days) ? '（はじめて なら、したの「1の だん」から あそんでも いいよ）' : '');
   $('today-msg').textContent = msg;
-  var tot = 'つうさん：' + (P().days || 0) + '日 あそんだ ／ ' + (P().totalQ || 0) + 'もん せいかい';
+  /* days は あさ・よる チャレンジを した 日の 数（ステージ だけの 日は 数えない ので、そう 書く） */
+  var tot = 'つうさん：チャレンジした日 ' + (P().days || 0) + '日 ／ ' + (P().totalQ || 0) + 'もん せいかい';
   if((P().bestStreak || 0) > (P().streak || 0)) tot += ' ／ さいこう ' + P().bestStreak + '日 れんぞく';
   if(!MEM_STORE.persistent) tot += '　⚠️ この ブラウザでは きろくが のこせません（まいかい さいしょから）';
   $('today-total').textContent = tot;
@@ -3574,8 +3611,10 @@ function renderHome(){
   else if(!cs2[17]) {
     var nextR = null;
     for(var r = 13; r <= 17; r++){ if(!cs2[r]){ nextR = stageById(r); break; } }
-    msg = '⚡ ここからが ほんばん！「' + nextR.name + '」は 1もん ' + nextR.fixedTime
-        + 'びょう・6つから えらぶ・ライフ 3こ。3かい まちがえたら おしまい！';
+        /* 小2は 小数を まだ ならわないので「5びょう ちょっと」の ように いう */
+    var fl = Math.floor(nextR.fixedTime);
+    msg = '⚡ ここからが ほんばん！「' + nextR.name + '」は 1もん ' + fl + 'びょう' + (nextR.fixedTime > fl ? ' ちょっと' : '')
+        + '・6つから えらぶ・ライフ 3こ。3かい まちがえたら おしまい！';
   }
   else msg = '🎉 ぜんぶ せいは！ きみは ほんものの 九九マスターだ！';
   $('home-notice').textContent = msg;
@@ -3612,6 +3651,19 @@ function line(k){
 function buildDeck(stage, trainFacts){
   var facts = [], i, j;
   if(trainFacts && trainFacts.length){
+    /* にがてが 1〜2もん だけの ときは、同じ だんの となりの 九九を まぜて 3もん いじょうに する
+       （前は 7×8 だけが 7かい つづけて 出て、こたえの 場所を おぼえる だけに なって いた） */
+    var base = trainFacts.slice();
+    if(base.length < 3){
+      var have = {}; base.forEach(function(f){ have[f[0] + 'x' + f[1]] = 1; });
+      trainFacts.forEach(function(f){
+        [f[1] - 1, f[1] + 1, f[1] - 2, f[1] + 2].forEach(function(b2){
+          if(base.length >= 3 || b2 < 1 || b2 > 9 || have[f[0] + 'x' + b2]) return;
+          have[f[0] + 'x' + b2] = 1; base.push([f[0], b2]);
+        });
+      });
+      trainFacts = base;
+    }
     /* 1まわりずつ まぜて つなぐ（deckは うしろから とるので、さいしょの 1まわりで にがてが ぜんぶ 1かいずつ 出る。
        前は 3まわりぶんを まとめて まぜたので、6〜7もんで おわる とっくんで 1かいも 出ない にがてが あった） */
     for(i = 0; i < 3; i++) facts = shuffle(trainFacts.slice()).concat(facts);
@@ -3670,7 +3722,7 @@ function bt(fn, ms){
     if(S !== mine || (mine && mine.quit)) return;
     /* 「やめる」の まどを 読んでいる 間や、ほかの アプリを 見ている 間は、えんしゅつも つぎの もんだいも すすめない
        （もどって きたら、とまった ところから つづく） */
-    if(mine && mine.paused && !mine.over){ setTimeout(run, 200); return; }
+    if(mine && ((mine.paused && !mine.over) || mine.hidHold)){ setTimeout(run, 200); return; }
     fn();
   };
   return setTimeout(run, ms);
@@ -3686,6 +3738,7 @@ function startBattle(stageId, mode, trainFacts, slot){
   var lifeMax = st.fixedHP ? st.fixedHP : ps.maxHP;
   S = {
     stage:st, mode:mode || 'normal', trainFacts:trainFacts || null,
+    weakStart:(mode === 'train') ? Object.keys(P().weak) : null,
     deck:[], last:null, fact:null,
     maxHP:lifeMax, hp:lifeMax,
     barrier:ps.barrier, barrierMax:ps.barrier,
@@ -3960,6 +4013,9 @@ function onAnswer(val, btn){
   /* もんだいが 出た すぐあとの「うっかり ２どおし」を 止める（時間ぎれは のぞく） */
   if(val !== null && Date.now() < (S.lockUntil || 0)){ return; }
   S.busy = true; S.qDone = (S.qDone || 0) + 1; stopQTimer(); clearStartWait(); speakStop();
+  /* あさ・よるの 10もんめを こたえたら、もう「やめる」は おせない（10もん やりきった きろくを まもる）。
+     前は とどめ（dailyFinish）が はじまる までの 0.5〜2びょうの 間に おせた */
+  if(S.qLimit && S.qDone >= S.qLimit){ S.finishing = true; $('btn-quit').disabled = true; }
   var a = S.fact[0], b = S.fact[1], ans = a * b;
   var ok = (val === ans);
   var fast = S.remainMs > S.limitMs * critRatio();
@@ -4019,7 +4075,7 @@ function onAnswer(val, btn){
     if(P().settings.mode === 'pad' && typeof val === 'number' && isFinite(val) && qmEl){
       qmEl.className = 'qm fix';
       qmEl.innerHTML = '<s class="qx">' + val + '</s>' + ans;
-    }else setQm(ans, 'ok');
+    }else setQm(ans, 'fix');   /* まちがい・時間ぎれの こたえは きいろ（みどりは せいかいの 時だけ） */
     updateGauge();
     /* まちがい：かなしい 顔を 見せてから てきの こうげき。
        こたえの となえかたは すぐ よみはじめ、こうげきと よみあげが りょうほう おわったら つぎへ */
@@ -4046,6 +4102,10 @@ function afterTurn(wasOk){
 /* ミッションで 10もん やりきった のに てきが のこって いたら、とどめの いちげき（いきなり ばくはつ させない） */
 function dailyFinish(){
   S.busy = true;
+  /* 10もん こたえきった あとの とどめの 間は「やめる」を おせなく する
+     （前は ここで やめると、10もん やったのに きろくが のこらなかった） */
+  S.finishing = true;
+  $('btn-quit').disabled = true;
   var pug = $('pug-actor');
   bubble('p', '10もん やりきった！ とどめだ！', 1500);
   applyPose(pug, 'attack');
@@ -4285,7 +4345,7 @@ function useSpecial(){
   bubble('p', bm.name + '！！', 1600);
   if(lv >= 3) SFX.power(); else SFX.magic();
   fxStarRain(arenaX(0.72), arenaY(0.48));
-  if(lv >= 3) setTimeout(function(){ fxStarRain(arenaX(0.72), arenaY(0.48)); }, 200);
+  if(lv >= 3) bt(function(){ fxStarRain(arenaX(0.72), arenaY(0.48)); }, 200);
   bt(function(){
     applyPose(pug, 'beam');
     SFX.beamLv(lv);
@@ -4312,14 +4372,20 @@ function useSpecial(){
       fxSparks(x1, y1, 44, ['#fff', '#ffe98a', '#ff9d1c', '#ff6a8a'], 9);
       fxFlash('#fff8dc', 1.0);
       fxShock(x1, y1, 330, '#ffd34a');
-      setTimeout(function(){ fxShock(x1, y1, 240, '#ff9d1c'); }, 140);
+      bt(function(){ fxShock(x1, y1, 240, '#ff9d1c'); }, 140);
     }
     $('arena').classList.add('shake');
     $('enemy-actor').classList.add('hitflash', 'knockback');
     /* ビームの つよさ：ふつうの こうげきの 3〜6.5かいぶん（パグが つよく なると いっしょに つよく なる） */
     var dmg = Math.round((S.stats.atk + 1) * bm.mul + ((Math.random() * 3) | 0));
     /* ミッションの ビーム：のこりの もんだい ぶんの HPは のこして、ふつうの 1.6ばい（かならず へる） */
-    if(S.mode === 'daily') dmg = Math.round(S.enemyHP / Math.max(1, S.qLimit - (S.qDone || 0)) * 1.6);
+    if(S.mode === 'daily'){
+      var leftQ = Math.max(1, S.qLimit - (S.qDone || 0));
+      dmg = Math.round(S.enemyHP / leftQ * 1.6);
+      /* ビームを 2かい うっても、のこりの もんだいは 1もん 5 いじょうの ダメージが 出る ように のこす
+         （前は さいごの 2もんが -2・-1 に なって もりあがらなかった） */
+      dmg = Math.min(dmg, Math.max(5, S.enemyHP - leftQ * 5));
+    }
     var hpBefore = S.enemyHP;
     S.enemyHP = Math.max(dailyFloor(), S.enemyHP - dmg);
     showDealt(hpBefore - S.enemyHP, dmg, 0.66, 0.26, 'crit');
@@ -4379,7 +4445,7 @@ function askContinue(){
   ask('💖 ハートを もどして つづける？',
       how + 'てきの たいりょくは このまま、ハートが ぜんぶ もどるよ。（つづけて かつと ほしは 1こ）',
       continueBattle, function(){ finishBattle(false); },
-      '💖 つづける', 'おわる');
+      '💖 つづける', 'おわる', 'green');
 }
 function continueBattle(){
   if(!S || S.quit) return;
@@ -4415,6 +4481,11 @@ function finishBattle(won){
       : S.mode === 'train' ? 'とっくん かんりょう！' : 'クリア！')
     : (close ? 'おしい！ あと すこし！' : 'よく がんばったね！');
   $('result-big').classList.toggle('lose', !won);
+  /* とっくんで にがてを そつぎょう した もんだいの 数 */
+  var gradN = 0;
+  if(S.mode === 'train' && S.weakStart){
+    S.weakStart.forEach(function(k){ if(!P().weak[k]) gradN++; });
+  }
   $('result-stars').innerHTML = [0,1,2].map(function(i){
     return '<span class="' + (i < stars ? '' : 'off') + '">⭐</span>'; }).join('');
   $('st-correct').textContent = S.correct;
@@ -4432,7 +4503,7 @@ function finishBattle(won){
       P().clears.push(S.stage.id);
       /* そうびは 12こ まで。13ランクから さきは メダルの お祝いだけ */
       if(P().clears.length <= 12) newEquip = EQUIP[P().clears.length - 1];
-      else setTimeout(function(){
+      else resLater(function(){
         SFX.get();
         toast('🏅 ' + S.stage.name + ' せいは！ ' + (P().clears.length) + ' ステージ クリア！', 3200);
       }, 700);
@@ -4452,6 +4523,11 @@ function finishBattle(won){
           ? '💮 きょうは あさも よるも おわり！ また あした あおうね。'
           : SLOT_ICON[other] + ' つぎは「' + SLOT_NAME[other] + ' チャレンジ」が まっているよ。')
       : 'ライフが なくなっちゃった。もう いちど やってみよう！';
+  }else if(S.mode === 'train' && won){
+    var nwLeft = weakList().length;
+    $('st-best').textContent = (gradN ? '🎉 ' + gradN + 'もん にがて そつぎょう！ ' : '')
+      + (nwLeft ? 'にがては べつの 日に 3かい せいかい すると そつぎょう だよ。また あした やってみよう！'
+                : 'にがては ぜんぶ なくなったよ！');
   }else if(!won){
     $('st-best').textContent = S.correct > 0
       ? S.correct + 'もん せいかい できたよ！ つぎは きっと かてるよ。'
@@ -4465,8 +4541,9 @@ function finishBattle(won){
   renderReview();
   $('btn-train').style.display = S.wrong.length ? '' : 'none';
   show('screen-result');
+  resultShownAt = Date.now();
   startBGM('home');
-  if(newEquip) setTimeout(function(){ showEquipGet(newEquip); }, 600);
+  if(newEquip) resLater(function(){ showEquipGet(newEquip); }, 600);
   if(daily) celebrateDaily(daily);
 }
 
@@ -4482,7 +4559,7 @@ function celebrateDaily(d){
   if(d.medal) list.push({m:d.medal.icon + ' ごほうび「' + d.medal.name + '」を てに いれた！', ms:3600, medal:true});
   var t = 600;
   list.forEach(function(x){
-    setTimeout(function(){ if(x.medal) SFX.win(); else SFX.get(); toast(x.m, x.ms); }, t);
+    resLater(function(){ if(x.medal) SFX.win(); else SFX.get(); toast(x.m, x.ms); }, t);
     t += 900;
   });
 }
@@ -4533,6 +4610,7 @@ function showEquipGet(eq){
   $('me-note').textContent = eq.note;
   $('me-art').innerHTML = equipIconSVG(eq.id);
   var m = $('modal-equip'); m.classList.add('on');
+  var shownAt = Date.now();
   var box = m.querySelector('.box');
   for(var i = 0; i < 10; i++){
     (function(i){
@@ -4547,9 +4625,11 @@ function showEquipGet(eq){
     })(i);
   }
   $('me-ok').onclick = function(){
+    /* 出て すぐ（0.6びょう）は うけつけない（れんだで そうびを 見ずに とじて しまわない ように） */
+    if(Date.now() - shownAt < 600) return;
     m.classList.remove('on'); SFX.levelup();
     renderPug('result-pug', equipLevel(), 'victory', 'result');
-    toast('パグが つよくなった！ そうび Lv ' + equipLevel(), 2400);
+    toast('パグが つよくなった！ そうび レベル ' + equipLevel(), 2400);
   };
 }
 /* そうびの アイコン（1こ だけ 大きく 見せる）
@@ -4591,7 +4671,9 @@ function renderTable(){
   for(var d = 1; d <= 9; d++){
     (function(d){
       var b = document.createElement('button');
-      b.className = 'kk-tab' + (d === kkDan ? ' on' : '');
+      var hasW = false;
+      for(var wk in P().weak){ if(P().weak[wk] > 0 && wk.indexOf(d + 'x') === 0) hasW = true; }
+      b.className = 'kk-tab' + (d === kkDan ? ' on' : '') + (hasW ? ' has-weak' : '');
       b.textContent = d + 'の だん';
       b.onclick = function(){ kkDan = d; SFX.tap(); renderTable(); };
       tabs.appendChild(b);
@@ -4678,10 +4760,10 @@ function renderEquip(){
   eqLvView = Math.min(12, Math.max(0, eqLvView));
   var sl = $('equip-slider');
   sl.value = eqLvView;
-  $('equip-lv').textContent = 'Lv ' + eqLvView;
+  $('equip-lv').textContent = 'レベル ' + eqLvView;
   renderPug('equip-pug', eqLvView, eqPose, 'eq');
   var tier = auraTier(eqLvView);
-  $('eq-aura-name').textContent = 'Lv ' + eqLvView + (tier ? '　' + AURA_NAME[tier] : '');
+  $('eq-aura-name').textContent = 'レベル ' + eqLvView + (tier ? '　' + AURA_NAME[tier] : '');
   var shelf = $('eq-shelf'); shelf.innerHTML = '';
   EQUIP.forEach(function(e){
     if(e.n > eqLvView) return;
@@ -4700,7 +4782,7 @@ function renderEquip(){
     pr.appendChild(b);
   });
   var next = EQUIP[own];
-  $('equip-hint').innerHTML = 'いま もっている そうびは <b>Lv ' + own + '</b>。スライダーを うごかすと、その レベルの オーラと そうびが みられるよ（Lv4・7・10・12で オーラが かわる）。'
+  $('equip-hint').innerHTML = 'いま もっている そうびは <b>レベル ' + own + '</b>。スライダーを うごかすと、その レベルの オーラと そうびが みられるよ（レベル 4・7・10・12で オーラが かわる）。'
     + (next ? '<br>つぎの そうび：<b>' + next.name + '</b>（ステージを もう 1つ クリア しよう）' : '<br>🎉 ぜんぶ そろった！');
   $('equip-count').textContent = own + ' / 12';
   var ul = $('eq-list'); ul.innerHTML = '';
@@ -4846,7 +4928,7 @@ function boot(){
   $('btn-quit').onclick = function(){
     /* もう しょうぶが ついた（かった・まけた）ときは、すぐに けっかが 出るので きかない。
        ここで やめると、かったのに クリアが きろく されない ため */
-    if(!S || S.over || S.enemyHP <= 0) return;
+    if(!S || S.over || S.finishing || S.enemyHP <= 0) return;
     SFX.tap();
     /* まどを 読んでいる あいだは バトルを とめる（時間も よみあげも すすまない） */
     if(S && !S.over){ S.paused = true; clearStartWait(); speakStop(); }
@@ -4866,17 +4948,19 @@ function boot(){
 
   /* --- けっか --- */
   $('btn-again').onclick = function(){
+    if(resultTooSoon()) return;
     SFX.tap();
     if(S.mode === 'daily'){ startDaily(S.slot); return; }   /* ミッションは まいかい あたらしい もんだい */
     startBattle(S.stage.id, S.mode, S.trainFacts);
   };
   $('btn-train').onclick = function(){
+    if(resultTooSoon()) return;
     SFX.tap();
     var w = S.wrong.slice(0, 10);
     if(!w.length){ toast('まちがいは なかったよ！', 1600); return; }
     startBattle(S.stage.id, 'train', w);
   };
-  $('btn-home').onclick = function(){ SFX.tap(); renderHome(); show('screen-home'); startBGM('home'); };
+  $('btn-home').onclick = function(){ if(resultTooSoon()) return; SFX.tap(); renderHome(); show('screen-home'); startBGM('home'); };
 
   /* --- そうび --- */
   $('equip-slider').oninput = function(){ eqLvView = parseInt(this.value, 10) || 0; renderEquip(); };
@@ -4905,9 +4989,10 @@ function boot(){
     ask('ぜんぶ けす？', 'クリアした ステージ・そうび・ずかん・にがて・スタンプ・れんぞく日すう が ぜんぶ きえます。もとには もどせません。', function(){
       try{ MEM_STORE.removeItem(SAVE_KEY); }catch(e){}
       save = defaultSave();
-      applyTheme(); applySoundSettings();
+      applyTheme(); applySoundSettings(); applyLayout();
       renderHome(); renderTable(); renderSettings();
       show('screen-home');
+      if(BGM_ON) startBGM('home');
       toast('さいしょから はじめられます！', 2200);
     });
   };
@@ -4934,12 +5019,17 @@ function boot(){
   document.addEventListener('keydown', once);
 
   document.addEventListener('visibilitychange', function(){
-    var inBattle = $('screen-battle').classList.contains('active') && S && !S.over;
+    var onBattle = !!(S && $('screen-battle').classList.contains('active'));
+    var inBattle = onBattle && !S.over;
     if(document.hidden){
       stopBGM(); speakStop();
       /* ほかの アプリや タブを 見ている 間は バトルを とめる（時間ぎれに ならない） */
       if(inBattle && !S.paused){ S.paused = true; S.hidPause = true; clearStartWait(); }
+      /* かち・まけが きまった あとの えんしゅつ（「つづける？」の まど・けっかへ）も、
+         見て いない 間は すすめない（前は うらで まどが 出て いた） */
+      else if(onBattle && S.over) S.hidHold = true;
     }else{
+      if(S && S.hidHold) S.hidHold = false;
       if(S && S.hidPause){
         S.hidPause = false;
         /* 「やめる」の まどが 出て いなければ、とまった ところから つづける */
@@ -4948,7 +5038,13 @@ function boot(){
           if(!S.busy && !S.over){ stopQTimer(); startQTimer(); }
         }
       }
-      if(BGM_ON) startBGM(inBattle ? currentBattleBGM() : 'home');
+      /* 曲：バトルの 画面で かち・まけの えんしゅつ中や「つづける？」の まどの 間は ならさない
+         （前は ホームの 曲が ながれて いた。まどで えらんだ あとに それぞれの 曲が はじまる）。
+         へんしんの カットイン中も ならさない（おわった ときに ボスの 曲が はじまる） */
+      if(BGM_ON){
+        if(!onBattle) startBGM('home');
+        else if(!S.over && !$('cutin').classList.contains('on')) startBGM(currentBattleBGM());
+      }
     }
   });
 }
