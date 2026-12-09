@@ -325,7 +325,7 @@ html.land .q-text .qm.fix{font-size:.78em}
 .gauge i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8fd6ff,#7a4fc4);transition:width .3s ease}
 .gauge.full i{background:linear-gradient(90deg,#ffe98a,#ff9d1c);animation:gfull .7s ease-in-out infinite}
 @keyframes gfull{0%,100%{filter:brightness(1)}50%{filter:brightness(1.45)}}
-.btn-special{min-width:118px;font-size:14px;line-height:1.15;text-align:center}
+.btn-special{min-width:118px;font-size:14px;line-height:1.15;text-align:center;flex-direction:column;gap:2px;padding:5px 10px}
 .btn-special.ready{animation:rdy .85s ease-in-out infinite}
 @keyframes rdy{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 
@@ -365,11 +365,12 @@ html[data-theme="dark"] .modal .box h3{color:var(--gold-l)}
 .stat{background:var(--panel2);border:2.5px solid var(--panel-edge);border-radius:13px;padding:8px;text-align:center}
 .stat .n{font-size:24px;line-height:1.1}
 .rs-actions{margin-top:12px}
-#btn-special .bstar{display:inline-block;font-size:.78em;letter-spacing:-.06em;color:#fff2a8;text-shadow:0 1px 1px rgba(0,0,0,.35);white-space:nowrap}
+/* ★は 名前の 下の 行に。金色の ボタンの 上でも 見える ように、こい 茶色の 帯に うすい 黄色で 書く */
+#btn-special .bstar{display:inline-block;font-size:11px;line-height:1.35;letter-spacing:1px;color:#fff7c2;background:rgba(74,47,6,.82);padding:0 6px;border-radius:999px;white-space:nowrap}
 .stat .l{font-size:11.5px;color:var(--ink2)}
 /* まって いる 間（0.25〜0.7びょう）は ボタンを うすく 見せる */
 .rs-actions .btn,#me-ok{transition:transform .08s ease, box-shadow .08s ease, opacity .15s ease}
-.rs-actions.wait .btn,#me-ok.wait{opacity:.55}
+.rs-actions.wait .btn,#me-ok.wait{opacity:.55;pointer-events:none}
 .stars{font-size:28px;text-align:center;letter-spacing:4px;margin:4px 0}
 .stars .off{opacity:.25}
 
@@ -3469,12 +3470,19 @@ function resLater(fn, ms){
   var run = function(){
     if(!$('screen-result').classList.contains('active')) return;
     /* ほかの アプリや タブを 見て いる 間は 出さない（もどって きたら 出す。前は うらで まどが 出て 音も なった） */
-    if(document.hidden){ resTimers.push(setTimeout(run, 250)); return; }
+    if(document.hidden){ resHeld.push(run); return; }
     fn();
   };
   resTimers.push(setTimeout(run, ms));
 }
-function clearResTimers(){ resTimers.forEach(clearTimeout); resTimers = []; }
+/* もどって きたら、まって いた おいわいを すぐ 出す（前は 0.25びょうごとに 見て いたので、その すきに 下の ボタンが おせた）。
+   いくつも まって いた 時は 0.9びょうずつ ずらして 1つずつ 出す */
+var resHeld = [];
+function resFlushHeld(){
+  var h = resHeld; resHeld = [];
+  h.forEach(function(r, i){ if(i === 0) r(); else resTimers.push(setTimeout(r, i * 900)); });
+}
+function clearResTimers(){ resTimers.forEach(clearTimeout); resTimers = []; resHeld = []; }
 /* けっか画面が 出て すぐは 下の ボタンを うけつけない（そうびゲット・ミッションの おいわいが ある 時は 0.7びょう、ない 時は 0.25びょう）。
    まって いる 間は ボタンを すこし うすく して、「まだ おせない」が 目で わかる ように する
    （バトルの さいごの タップが のこって、そうびゲットの まどを 見ずに はなれて しまわない ように） */
@@ -3562,7 +3570,8 @@ function renderToday(){
   $('st-pm').textContent = d.pm ? '✅' : '';
   $('btn-daily-am').classList.toggle('done', !!d.am);
   $('btn-daily-pm').classList.toggle('done', !!d.pm);
-  $('btn-daily-am').classList.toggle('now', slot === 'am' && !d.am);
+  /* 0〜4じ（よなか）は「あさ おきてから」と 書いて いるので、あさ チャレンジは 光らせない */
+  $('btn-daily-am').classList.toggle('now', slot === 'am' && !d.am && (new Date()).getHours() >= 5);
   $('btn-daily-pm').classList.toggle('now', slot === 'pm' && !d.pm);
 
   /* この1しゅうかんの スタンプ */
@@ -3640,9 +3649,9 @@ function renderHome(){
   else if(!cs2[17]) {
     var nextR = null;
     for(var r = 13; r <= 17; r++){ if(!cs2[r]){ nextR = stageById(r); break; } }
-        /* 小2は 小数を まだ ならわないので「5びょう ちょっと」の ように いう */
+    /* 小2は 小数を まだ ならわないので「5〜6びょう」の ように いう（タイマーは はじめ 6、すぐ 5 に なる） */
     var fl = Math.floor(nextR.fixedTime);
-    msg = '⚡ ここからが ほんばん！「' + nextR.name + '」は 1もん ' + fl + 'びょう' + (nextR.fixedTime > fl ? ' ちょっと' : '')
+    msg = '⚡ ここからが ほんばん！「' + nextR.name + '」は 1もん ' + (nextR.fixedTime > fl ? fl + '〜' + (fl + 1) : fl) + 'びょう'
         + '・6つから えらぶ・ライフ 3こ。3かい まちがえたら おしまい！';
   }
   else msg = '🎉 ぜんぶ せいは！ きみは ほんものの 九九マスターだ！';
@@ -3896,7 +3905,8 @@ function updateGauge(){
   b.disabled = !ready;
   b.classList.toggle('ready', ready);
   /* つよさは 英字（Lv.）では なく ★の 数で 見せる */
-  b.innerHTML = '✨ ' + BEAMS[Math.max(1, lv)].label + (ready ? ' <span class="bstar">' + '★'.repeat(lv) + '</span>' : '');
+  b.innerHTML = '<span class="bname">✨ ' + BEAMS[Math.max(1, lv)].label + '</span>'
+    + (ready ? '<span class="bstar" aria-label="つよさ ' + lv + '">' + '★'.repeat(lv) + '</span>' : '');
 }
 
 /* かいしんの いちげき に なる のこり時間の わりあい（たてを もつと ひろがる） */
@@ -4528,17 +4538,20 @@ function finishBattle(won){
   var daily = null;
   if(won && S.mode === 'daily') daily = recordDaily(S.slot, score, S.startedAt);
 
-  var newEquip = null;
+  var newEquip = null, bonusFirst = false;
   if(won && S.mode === 'normal'){
     var cs = clearedSet();
     if(!cs[S.stage.id]){
       P().clears.push(S.stage.id);
       /* そうびは 12こ まで。13ランクから さきは メダルの お祝いだけ */
       if(P().clears.length <= 12) newEquip = EQUIP[P().clears.length - 1];
-      else resLater(function(){
-        SFX.get();
-        toast('🏅 ' + S.stage.name + ' せいは！ ' + (P().clears.length) + ' ステージ クリア！', 3200);
-      }, 700);
+      else {
+        bonusFirst = true;
+        resLater(function(){
+          SFX.get();
+          toast('🏅 ' + S.stage.name + ' せいは！ ' + (P().clears.length) + ' ステージ クリア！', 3200);
+        }, 700);
+      }
     }
     var b = P().best[S.stage.id];
     if(!b || score > b.score) P().best[S.stage.id] = {score:score, stars:stars};
@@ -4576,7 +4589,9 @@ function finishBattle(won){
   $('btn-again').style.display = (S.mode === 'train' && !weakList().length) ? 'none' : '';
   show('screen-result');
   resultShownAt = Date.now();
-  resultLockMs = (newEquip || daily) ? 700 : 250;
+  /* おいわい（そうびゲット・おまけランクの はじめての クリア・ミッションの おいわい）が 1つでも ある 時だけ 0.7びょう まつ */
+  var hasCeleb = !!newEquip || bonusFirst || !!(daily && (daily.both || daily.firstToday || daily.restart || daily.medal));
+  resultLockMs = hasCeleb ? 700 : 250;
   lockLook(document.querySelector('#screen-result .rs-actions'), resultLockMs);
   startBGM('home');
   if(newEquip) resLater(function(){ showEquipGet(newEquip); }, 600);
@@ -5072,6 +5087,7 @@ function boot(){
          見て いない 間は すすめない（前は うらで まどが 出て いた） */
       else if(onBattle && S.over) S.hidHold = true;
     }else{
+      resFlushHeld();
       if(S && S.hidHold) S.hidHold = false;
       if(S && S.hidPause){
         S.hidPause = false;
