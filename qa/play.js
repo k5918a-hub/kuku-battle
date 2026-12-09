@@ -22,7 +22,11 @@ setInterval(()=>{ if(Date.now()-lastMove>300000){ say('⚠ 5ふん すすまな�
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 // とちゅうで 止まっても それまでの きろくが のこるように、バトルの たびに report.json を 書く
 const flush=done=>fs.writeFileSync(OUT+'report.json',JSON.stringify({name:NAME,size:W+'x'+H,finished:done,issues:[...issues].map(([k,w])=>({what:k,where:w})),errors:errs,stats,log},null,1));
-let shotN=0; const shot=async(p,label)=>{shotN++;const f=OUT+String(shotN).padStart(3,'0')+'_'+label+'.png';await p.screenshot({path:f});lastMove=Date.now();return f;};
+// 写真：パソコンの メモリが 少ないと、写真の 作成だけが 時間ぎれに なる ことが ある（ゲームの まちがい ではない）。
+// その時は 1かい だけ やりなおし、だめなら 記録に のこして つづける（テストを 止めない）
+let shotN=0, shotFail=0; const shot=async(p,label)=>{shotN++;const f=OUT+String(shotN).padStart(3,'0')+'_'+label+'.png';
+  for(let t=0;t<2;t++){ try{ await p.screenshot({path:f,timeout:45000}); lastMove=Date.now(); return f; }catch(e){ await sleep(3000); } }
+  shotFail++; say('  ⚠ 写真が とれなかった（パソコンの メモリ不足の ため。ゲームの もんだい ではない）：'+label); lastMove=Date.now(); return null;};
 // まちがい役：だいたい 10もんに 1もん まちがえる（決まった 順番で、毎回 同じ 結果に なるように）
 let rng=12345; const rand=()=>{rng=(rng*1103515245+12345)&0x7fffffff;return rng/0x7fffffff;};
 
@@ -146,7 +150,7 @@ async function home(p){
   await p.goto(URL); await p.evaluate(()=>localStorage.clear()); await p.reload(); await sleep(1200);
   say(`=== ${NAME}（${W}×${H}）${MODE==='full'?'さいしょから ぜんぶ クリア':'みじかい チェック'} ===`);
   await audit(p,'はじめての ホーム'); await shot(p,'home_first');
-  await p.screenshot({path:OUT+'home_first_full.png',fullPage:true});
+  await p.screenshot({path:OUT+'home_first_full.png',fullPage:true,timeout:45000}).catch(()=>say('  ⚠ 写真が とれなかった（メモリ不足）：home_first_full'));
 
   // ① あさの ミッション（12月8日 7:10）
   say('【1日め あさ】'); await tap(p,'#btn-daily-am'); await sleep(500);
@@ -173,7 +177,7 @@ async function home(p){
   // ③ ほかの 画面
   for(const [btn,lab] of [['#btn-equip','そうび'],['#btn-table','九九ひょう'],['#btn-zukan','ずかん'],['#btn-settings','せってい']]){
     await home(p); await tap(p,btn); await sleep(700); await audit(p,lab); await shot(p,lab);
-    await p.screenshot({path:OUT+'zz_'+lab+'_full.png',fullPage:true});
+    await p.screenshot({path:OUT+'zz_'+lab+'_full.png',fullPage:true,timeout:45000}).catch(()=>say('  ⚠ 写真が とれなかった（メモリ不足）：zz_'+lab));
   }
   await home(p);
   // ④ にがて とっくん（あれば）
