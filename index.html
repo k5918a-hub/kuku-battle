@@ -689,6 +689,8 @@ html.land .zu-big .za{width:min(40vw,300px)}
   html.land .stage-btn .mini{width:62px;height:62px}
   html.land .stage-btn .sname{font-size:14px}
   html.land .stage-grid{grid-template-columns:repeat(6,1fr)}
+  /* ひろい 画面は ボタンの 文字が 16px に なる ので、ポーズの ボタンも 1こ 80px いじょうに する（文字が 切れない） */
+  html.land .pose-row{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
 }
 
 @media (min-width:620px){
@@ -945,7 +947,7 @@ html.land .today-btns{grid-template-columns:1fr 1fr}
   <div class="panel">
     <div class="kk-tabs" id="kk-tabs"></div>
     <div class="kk-list" id="kk-list"></div>
-    <p class="hint">あかい ところは、まちがえた ことが ある 九九だよ。タップ すると こえで よむよ。</p>
+    <p class="hint">あかい ところは、まちがえた ことが ある 九九だよ（あかい まるの ついた だんに あるよ）。タップ すると こえで よむよ。</p>
   </div>
 </section>
 
