@@ -80,10 +80,16 @@ async function closeModals(p,where){
 
 // ---------- 1かいの バトルを さいごまで あそぶ ----------
 async function playBattle(p,label,errRate){
-  const t0=Date.now(); let q=0,miss=0,beams=0,stuck=0;
+  const t0=Date.now(); let q=0,miss=0,beams=0,stuck=0,conts=0;
   await sleep(900); await audit(p,label+' バトル開始'); await shot(p,label+'_start');
   for(let guard=0;guard<200;guard++){
     if(await active(p)!=='screen-battle') break;
+    // まけた 時の「ハートを もどして つづける？」（2往復めから）：子どもは つづける を えらぶ
+    const ask=await p.evaluate(()=>{const m=document.getElementById('modal-ask');if(!m||!m.classList.contains('on'))return null;return {t:(document.getElementById('ask-title')||m).textContent,y:(document.getElementById('ask-yes')||{}).textContent||''};});
+    if(ask){ await audit(p,label+'（つづける？の まど）'); await shot(p,label+'_tsuzukeru');
+      say('  まど：'+ask.t.replace(/\s+/g,' ').trim()+' → '+(/つづける/.test(ask.y)?'つづける':'いいえ'));
+      if(/つづける/.test(ask.y)){ conts++; await tap(p,'#ask-yes'); } else await tap(p,'#ask-no');
+      await sleep(1600); continue; }
     // ひっさつが つかえるなら つかう（子どもは 光った ボタンを おす）
     const spOK=await p.evaluate(()=>{const b=document.getElementById('btn-special');return b&&!b.disabled&&getComputedStyle(b).display!=='none';});
     if(spOK){ if(await tap(p,'#btn-special',true)){ beams++; await sleep(2600); continue; } }
@@ -108,7 +114,7 @@ async function playBattle(p,label,errRate){
     }
     q++; if(wrong) miss++;
     // つぎの 問題の ボタンに かわるまで まつ（見た目で わかる 変化だけを 見る）
-    await p.waitForFunction(el=>!el.isConnected||document.querySelector('.screen.active').id!=='screen-battle',first,{timeout:15000}).catch(()=>{});
+    await p.waitForFunction(el=>!el.isConnected||document.querySelector('.screen.active').id!=='screen-battle'||document.querySelector('#modal-ask.on'),first,{timeout:15000}).catch(()=>{});
   }
   // けっか
   await p.waitForFunction(()=>document.querySelector('.screen.active').id!=='screen-battle',null,{timeout:20000}).catch(()=>say('  ⚠ けっか画面に いかない'));
@@ -116,8 +122,8 @@ async function playBattle(p,label,errRate){
   const res=await p.evaluate(()=>({big:(document.getElementById('result-big')||{}).textContent,ok:+document.getElementById('st-correct').textContent,miss:+document.getElementById('st-miss').textContent,score:document.getElementById('st-score').textContent,stars:document.getElementById('result-stars').textContent}));
   await audit(p,label+' けっか'); await shot(p,label+'_result');
   const sec=Math.round((Date.now()-t0)/1000);
-  stats.push({label,q,miss,beams,sec,...res});
-  say(`  ${label}: ${res.big}　こたえた ${q}もん（せいかい ${res.ok}・まちがい ${res.miss}）ビーム ${beams}かい　${sec}びょう`);
+  stats.push({label,q,miss,beams,conts,sec,...res});
+  say(`  ${label}: ${res.big}　こたえた ${q}もん（せいかい ${res.ok}・まちがい ${res.miss}）ビーム ${beams}かい${conts?'　つづけた '+conts+'かい':''}　${sec}びょう`);
   flush(false);
   await closeModals(p,label+' けっか後');
   return res;
